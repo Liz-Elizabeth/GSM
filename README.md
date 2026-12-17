@@ -1,20 +1,19 @@
 <div align="center">
 
 # 📱 GSM
-### Gestión Móvil y Seguimiento de Solicitudes de Clientes
+### Gestión Móvil y Seguimiento de Solicitudes de Servicios Digitales
 
-*Una app Android profesional, rápida y limpia que ordena las solicitudes de soporte técnico y servicios que hoy se pierden en WhatsApp.*
+*Aplicación Android nativa (Kotlin + Jetpack Compose) con arquitectura MVVM Offline-First, persistencia local cifrada con SQLCipher, sincronización bidireccional en Cloud Firestore, almacenamiento en Appwrite Storage, notificaciones Push FCM y pasarela de pagos Flow Chile (Retrofit + HMAC-SHA256).*
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-API%2026%20--%2037-3DDC84.svg?logo=android&logoColor=white)](https://developer.android.com/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Room](https://img.shields.io/badge/Room-SQLite%20Encrypted-F58220.svg?logo=sqlite&logoColor=white)](https://developer.android.com/training/data-storage/room)
-[![FCM Push](https://img.shields.io/badge/Firebase-FCM%20Push-FFCA28.svg?logo=firebase&logoColor=black)](https://firebase.google.com/docs/cloud-messaging)
-[![Flow](https://img.shields.io/badge/Pasarela-Flow%20Chile-00C853.svg)](https://www.flow.cl/)
-[![SQLCipher](https://img.shields.io/badge/Cifrado-SQLCipher%20256--bit-brightgreen.svg)](https://www.zetetic.net/sqlcipher/)
-[![CameraX](https://img.shields.io/badge/CameraX-ML%20Kit-FBBC04.svg?logo=google&logoColor=white)](https://developer.android.com/training/camerax)
-[![ZXing](https://img.shields.io/badge/ZXing-QR%20Engine-00A859.svg)](https://github.com/zxing/zxing)
-[![MVVM](https://img.shields.io/badge/Arquitectura-MVVM%20%2B%20KISS-success.svg)](https://developer.android.com/topic/architecture)
+[![Room](https://img.shields.io/badge/Room%20v5-SQLite%20Encrypted-F58220.svg?logo=sqlite&logoColor=white)](https://developer.android.com/training/data-storage/room)
+[![FCM Push](https://img.shields.io/badge/Firebase-Firestore%20%2B%20FCM%20v2-FFCA28.svg?logo=firebase&logoColor=black)](https://firebase.google.com/docs/cloud-messaging)
+[![Flow](https://img.shields.io/badge/API%20REST-Flow%20Chile%20HMAC--SHA256-00C853.svg)](https://www.flow.cl/)
+[![SQLCipher](https://img.shields.io/badge/Cifrado-SQLCipher%20%2B%20AES--256--GCM-brightgreen.svg)](https://www.zetetic.net/sqlcipher/)
+[![CameraX](https://img.shields.io/badge/CameraX-ML%20Kit%20%2B%20ZXing-FBBC04.svg?logo=google&logoColor=white)](https://developer.android.com/training/camerax)
+[![Tests](https://img.shields.io/badge/Tests-24%20Unit%20%2B%202%20UI%20Compose-success.svg)](app/src/test/java/com/example/gsm/)
 [![Duoc UC](https://img.shields.io/badge/Duoc%20UC-DSY1105-002B49.svg)](https://www.duoc.cl/)
 
 [![Web Live](https://img.shields.io/badge/Web_Live-Vercel-000000.svg?logo=vercel&logoColor=white)](https://gsm-web-delta.vercel.app/)
@@ -31,523 +30,335 @@
 
 ## 📑 Índice
 
-1. [¿De qué trata el proyecto?](#-1-de-qué-trata-el-proyecto)
-   - [Plataforma Web y Demo en Vivo](#-plataforma-web-complementaria-y-demo-en-vivo)
-2. [Estado del Proyecto (Progreso 100%)](#-2-estado-del-proyecto-progreso-100)
-3. [Conceptos básicos explicados fácil (para estudiantes y principiantes)](#-3-conceptos-básicos-explicados-fácil-para-estudiantes-y-principiantes)
-4. [Cómo está organizado el código (Estructura de Carpetas)](#-4-cómo-está-organizado-el-código-estructura-de-carpetas)
-5. [Cómo viaja la información dentro de la app (Flujo de Datos)](#-5-cómo-viaja-la-información-dentro-de-la-app-flujo-de-datos)
-6. [Los 3 roles y lo que puede hacer cada uno (Matriz RBAC)](#-6-los-3-roles-y-lo-que-puede-hacer-cada-uno-matriz-rbac)
-7. [Ciclo de vida de una solicitud (Máquina de Estados)](#-7-ciclo-de-vida-de-una-solicitud-máquina-de-estados)
-8. [Funcionalidades Principales y Módulos Nativos](#-8-funcionalidades-principales-y-módulos-nativos)
-   - [Escáner QR Nativo con CameraX y ML Kit](#-81-escáner-qr-nativo-con-camerax-y-ml-kit)
-   - [Billetera de Pases Digitales (Apple Wallet Style)](#-82-billetera-de-pases-digitales-apple-wallet-style)
-   - [Adjuntar Evidencias Reales y Persistencia Scoped Storage](#-83-adjuntar-evidencias-reales-y-persistencia-scoped-storage)
-   - [Visor de Archivos e Imágenes In-App](#-84-visor-de-archivos-e-imágenes-in-app)
-   - [Chat Estilo WhatsApp con Notas Internas Unificadas](#-85-chat-estilo-whatsapp-con-notas-internas-unificadas)
-   - [Recuperación de Contraseñas y Edición de Perfil](#-86-recuperación-de-contraseñas-y-edición-de-perfil)
-   - [Gestión de Usuarios y Creación de Cuentas por el Administrador](#-87-gestión-de-usuarios-y-creación-de-cuentas-por-el-administrador)
-   - [Plataforma Web y Landing de Trazabilidad (Vercel)](#-88-plataforma-web-y-landing-de-trazabilidad-vercel)
-   - [Notificaciones Push Nativas y Firebase Cloud Messaging (FCM)](#-89-notificaciones-push-nativas-y-firebase-cloud-messaging-fcm)
-   - [Pasarela de Pagos Flow Chile y Planes SLA](#-810-pasarela-de-pagos-flow-chile-y-planes-sla)
-   - [Registro de Nuevos Clientes y Onboarding de Suscripción](#-811-registro-de-nuevos-clientes-y-onboarding-de-suscripción)
-   - [Cifrado Nativo de Base de Datos con SQLCipher](#-812-cifrado-nativo-de-base-de-datos-con-sqlcipher)
-9. [Los ViewModels explicados línea por línea](#-9-los-viewmodels-explicados-línea-por-línea)
-10. [Datos de prueba (Cuentas y tickets precargados)](#-10-datos-de-prueba-cuentas-y-tickets-precargados)
-11. [Seguridad y buenas prácticas aplicadas (OWASP + KISS)](#-11-seguridad-y-buenas-prácticas-aplicadas-owasp--kiss)
-12. [Cómo ejecutar el proyecto (Paso a Paso)](#-12-cómo-ejecutar-el-proyecto-paso-a-paso)
-13. [Guía para desarrolladores (Cómo agregar nuevas funciones)](#-13-guía-para-desarrolladores-cómo-agregar-nuevas-funciones)
-14. [Modelo de Datos Entidad-Relación](#-14-modelo-de-datos-entidad-relación)
-15. [Integración con WhatsApp y FileProvider](#-15-integración-con-whatsapp-y-fileprovider)
-16. [Endpoints, API Externa (Retrofit) y Servicios en la Nube](#-16-endpoints-api-externa-retrofit-y-servicios-en-la-nube)
-17. [Pruebas Unitarias y de Interfaz (Testing)](#-17-pruebas-unitarias-y-de-interfaz-testing)
-18. [APK Firmado, Llave `.jks` y Planificación (Trello)](#-18-apk-firmado-llave-jks-y-planificación-trello)
-19. [Checklist Maestro de Criterios del Caso](#-19-checklist-maestro-de-criterios-del-caso)
-20. [Preguntas Frecuentes (FAQ)](#-20-preguntas-frecuentes-faq)
-21. [Autores](#-21-autores)
+1. [Resumen Ejecutivo, Problema y Arquitectura Global](#-1-resumen-ejecutivo-problema-y-arquitectura-global)
+2. [Estado Técnico y Stack Verificado](#-2-estado-técnico-y-stack-verificado)
+3. [Secuencia de Arranque (`MainActivity`) y Navegación (`AppNavigation`)](#-3-secuencia-de-arranque-mainactivity-y-navegación-appnavigation)
+4. [Estructura de Carpetas y Responsabilidades](#-4-estructura-de-carpetas-y-responsabilidades)
+5. [Flujo de Datos, Offline-First y Sincronización Bidireccional](#-5-flujo-de-datos-offline-first-y-sincronización-bidireccional)
+6. [Control de Acceso (Matriz RBAC) y Guardas de Dominio](#-6-control-de-acceso-matriz-rbac-y-guardas-de-dominio)
+7. [Ciclo de Vida de Solicitudes (8 Estados) y Cálculo SLA](#-7-ciclo-de-vida-de-solicitudes-8-estados-y-cálculo-sla)
+8. [Módulos Nativos, Scoped Storage y UX](#-8-módulos-nativos-scoped-storage-y-ux)
+9. [Los ViewModels y Gestión de Estado Reactivo](#-9-los-viewmodels-y-gestión-de-estado-reactivo)
+10. [Datos Precargados (Cuentas y Tickets Demo Offline)](#-10-datos-precargados-cuentas-y-tickets-demo-offline)
+11. [Seguridad en Profundidad (SQLCipher, AES-256-GCM y Secretos)](#-11-seguridad-en-profundidad-sqlcipher-aes-256-gcm-y-secretos)
+12. [Ejecución, Compilación Rápida (`--offline`) y Variables](#-12-ejecución-compilación-rápida---offline-y-variables)
+13. [Guía Senior para Desarrolladores (Agregar un Campo de Extremo a Extremo)](#-13-guía-senior-para-desarrolladores-agregar-un-campo-de-extremo-a-extremo)
+14. [Modelo Entidad-Relación y Migraciones Room (`version = 5`)](#-14-modelo-entidad-relación-y-migraciones-room-version--5)
+15. [Integración WhatsApp, QR ZXing y `FileProvider`](#-15-integración-whatsapp-qr-zxing-y-fileprovider)
+16. [API REST (Retrofit + HMAC-SHA256) y Servicios Cloud (Firestore, Appwrite, FCM v2)](#-16-api-rest-retrofit--hmac-sha256-y-servicios-cloud-firestore-appwrite-fcm-v2)
+17. [Estrategia de Pruebas Automatizadas (24 Unit + 2 Compose UI)](#-17-estrategia-de-pruebas-automatizadas-24-unit--2-compose-ui)
+18. [APK Firmado y Configuración Release](#-18-apk-firmado-y-configuración-release)
+19. [Preguntas Técnicas de Defensa (FAQ Arquitectura)](#-19-preguntas-técnicas-de-defensa-faq-arquitectura)
+20. [Autores](#-20-autores)
 
 ---
 
-## 📖 1. ¿De qué trata el proyecto?
+## 📖 1. Resumen Ejecutivo, Problema y Arquitectura Global
 
-### 😩 El problema
-Una pyme de servicios informáticos (desarrollo web, soporte técnico, hosting y marketing digital) recibe los requerimientos de sus clientes a través de conversaciones informales de **WhatsApp**. Eso genera un desorden crítico:
+### 😩 El problema operativo
+Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, correo y soporte técnico) recibe solicitudes de clientes a través de conversaciones informales de **WhatsApp**, provocando pérdida de requerimientos, ausencia de códigos de seguimiento, falta de responsables asignados, incumplimiento de plazos SLA y carencia de trazabilidad de cierre.
 
-| Problema en el día a día | Consecuencia en el negocio |
-| :--- | :--- |
-| Mensajes mezclados en chats personales y grupales | Las solicitudes **se pierden o se olvidan** |
-| No existe un número o código de seguimiento formal | El cliente no sabe el estado de su caso y **reclama** |
-| Nadie sabe qué técnico está a cargo | Tareas duplicadas o **abandonadas** |
-| No se calculan plazos ni prioridades SLA | Incidentes críticos se atienden tarde |
-| No hay registro de cierre ni evidencia | Quedan dudas de si el trabajo se realizó correctamente |
+### 💡 La solución de ingeniería: GSM
+**GSM (Gestión de Solicitudes de Servicios Digitales)** resuelve el problema mediante una arquitectura **MVVM + Repository Pattern + Facade (`GsmRepository`)** con soporte **Offline-First** y sincronización en tiempo real:
 
-### 💡 La solución: GSM
-**GSM (Gestión de Solicitudes Móvil)** es una aplicación Android nativa construida con Jetpack Compose y SQLite (Room) que profesionaliza todo el flujo:
+- **Código Único y Trazabilidad:** genera identificadores únicos `SOL-YYYY-XXXX` indexados en SQLite y Firestore, más bitácora completa en `historial`.
+- **RBAC Estrictamente Aplicado en Dominio:** separa `CLIENTE`, `ADMINISTRADOR` y `TECNICO` tanto en UI como mediante aserciones `require(...)` en `GsmRepository.kt` (OWASP A01).
+- **Offline-First con Reconciliación Cloud:** funciona sin internet contra **Room v5 cifrado con SQLCipher** y sincroniza bidireccionalmente con **Cloud Firestore** (`GsmSyncCoordinator`) y **Appwrite Storage** apenas detecta conectividad.
+- **Seguridad en Reposo y Tránsito:** passphrase aleatoria `SecureRandom` de 256 bits para SQLCipher (`SecurityKeyManager`) + cifrado por campo **AES-256-GCM** (`ENC:v1:`) en Firestore (`GsmCryptoManager`).
+- **Pasarela de Pagos REST Real:** consumo de **Flow Chile** vía **Retrofit 2 + OkHttp + Gson** con firma criptográfica **HMAC-SHA256** (`FlowSigner`), apertura en `CustomTabsIntent` y fallback seguro a simulador en Vercel.
 
-- ✅ **Código Único:** Asigna a cada solicitud un identificador único (ej: `SOL-2026-1001`).
-- ✅ **Control por Roles (RBAC):** Separa estrictamente lo que puede hacer un **Cliente**, un **Administrador** y un **Técnico**.
-- ✅ **Historial de Auditoría:** Cada cambio de estado, nota y mensaje queda guardado con autor, fecha y hora.
-- ✅ **Lector y Generador QR Bidireccional:** Escanea etiquetas físicas con la cámara (CameraX) y genera códigos QR en alta resolución (ZXing) listos para compartir.
-- ✅ **Billetera de Pases:** Vista troquelada estilo Apple Wallet para acceso rápido a tickets activos.
-- ✅ **Evidencias Reales:** Carga fotos, PDFs y documentos desde el teléfono con persistencia en almacenamiento privado (Scoped Storage).
-- ✅ **Notas Internas Privadas:** Administradores y técnicos pueden dejarse notas técnicas que el cliente jamás ve.
-- ✅ **100% Offline y Confiable:** Toda la base de datos se almacena localmente en SQLite mediante Room. No requiere internet para funcionar.
-
-> 🎓 **Contexto académico:** Proyecto semestral de la asignatura **DSY1105 - Desarrollo de Aplicaciones Móviles**, Escuela de Informática y Telecomunicaciones, CITT Puente Alto, Duoc UC.
+> 🎓 **Contexto académico:** Proyecto semestral de **DSY1105 - Desarrollo de Aplicaciones Móviles**, Escuela de Informática y Telecomunicaciones, CITT Puente Alto, Duoc UC. Demo web complementaria en producción: **[gsm-web-delta.vercel.app](https://gsm-web-delta.vercel.app/)**.
 
 ---
 
-### 🌐 Plataforma Web Complementaria y Demo en Vivo
+## 📊 2. Estado Técnico y Stack Verificado
 
-Para complementar la aplicación móvil nativa y permitir a clientes, evaluadores y docentes explorar el ecosistema GSM de forma inmediata desde cualquier navegador (sin necesidad de compilar el APK en Android Studio), se diseñó y desplegó una **plataforma web en producción con Vercel**:
-
-<div align="center">
-
-[![Plataforma Web GSM](https://img.shields.io/badge/Sitio_Web_Oficial-gsm--web--delta.vercel.app-0070F3?style=for-the-badge&logo=vercel&logoColor=white)](https://gsm-web-delta.vercel.app/)
-[![Despliegue Vercel](https://img.shields.io/badge/Vercel-Producci%C3%B3n-brightgreen?style=for-the-badge&logo=vercel&logoColor=white)](https://gsm-web-delta.vercel.app/)
-
-🔗 **Acceso directo:** [https://gsm-web-delta.vercel.app/](https://gsm-web-delta.vercel.app/)
-
-</div>
-
-#### 🎯 ¿Qué ofrece la plataforma web?
-- **Presentación Interactiva:** Exposición visual del problema de solicitudes perdidas en WhatsApp y cómo GSM centraliza la atención.
-- **Trazabilidad en Tiempo Real:** Demostración del ciclo de vida y asignación formal mediante códigos únicos (`SOL-2026-100X`).
-- **Demostración de Perfiles (RBAC):**
-  - 👤 **Cliente:** *Camila Rojas* (Pyme Soluciones Alfa Ltda.)
-  - 👑 **Coordinador Administrador:** *Roberto Méndez* (GSM Servicios Digitales)
-  - 🔧 **Técnico de Soporte:** *Diego Soto* (Infraestructura y Redes)
-- **Diseño Moderno & Responsivo:** Construido con tecnologías web de última generación (React + Vite), paleta de colores profesional y total compatibilidad con teléfonos inteligentes y computadores de escritorio.
+| Capa / Tecnología | Implementación verificada en el repositorio | Responsabilidad principal |
+| :--- | :--- | :--- |
+| **Lenguaje & SDK** | Kotlin (`compileSdk 37`, `minSdk 26`, `targetSdk 37`, Java 11) | Código conciso, null-safe y corrutinas estructuradas (`viewModelScope`, `Dispatchers.IO`). |
+| **Interfaz (UI)** | Jetpack Compose + Material 3 + `material-icons-extended` | Pantallas declarativas reactivas sin XML legacy. |
+| **Arquitectura & DI** | MVVM + `GsmViewModelFactory` manual (Principio KISS) | Inyección explícita de repositorios y `SharedPreferences` sin overhead de Hilt/Koin. |
+| **Persistencia Local** | Room (`GsmDatabase` v5, KSP) + SQLCipher (`net.zetetic`) | 5 tablas locales, 4 migraciones DDL (`1→5`) y cifrado AES-256 en disco. |
+| **API REST Externa** | Retrofit 2 + Gson + OkHttp (`HttpLoggingInterceptor`) | Pasarela Flow Chile (`POST payment/create`, `GET payment/getStatus`) firmada con `FlowSigner`. |
+| **Nube Tiempo Real** | Firebase BoM: Cloud Firestore + Cloud Functions v2 + FCM | Listeners `callbackFlow`, respaldo multi-dispositivo y push nativo multiestado. |
+| **Storage Cloud & Local** | Appwrite SDK + Scoped Storage (`FileUtil.kt`) | Copia permanente en `filesDir/evidencias/`, compresión JPEG (`1600px`, 82%) y cola diferida. |
+| **Hardware Nativo** | CameraX `1.4.1` + ML Kit `17.3.0` + ZXing `3.5.3` + `FileProvider` | Escáner QR a 30 FPS, generación PNG `512x512` y compartir seguro por WhatsApp. |
+| **Testing** | JUnit 4 + Coroutines Test + Compose UI Test | **24 pruebas unitarias** en memoria con Fakes + **2 pruebas instrumentadas UI**. |
 
 ---
 
-## 📊 2. Estado del Proyecto (Progreso 100%)
+## ⚡ 3. Secuencia de Arranque (`MainActivity`) y Navegación (`AppNavigation`)
 
-```text
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                     PROGRESO DEL PROYECTO GSM — 100%                         ║
-╠══════════════════════════════════════════════════════════════════════════════╣
-║                                                                              ║
-║  FASE 1  Base de datos (Entities + DAOs Room)    [██████████] 100%  ✅ LISTO ║
-║  FASE 2  Traductores de Dominio (Mappers)        [██████████] 100%  ✅ LISTO ║
-║  FASE 3  Repositorios y Reglas de Negocio        [██████████] 100%  ✅ LISTO ║
-║  FASE 4  ViewModels + Estado Reactivo            [██████████] 100%  ✅ LISTO ║
-║  FASE 5  Pantallas Compose + Apple UI            [██████████] 100%  ✅ LISTO ║
-║  FASE 6  Hardware Nativo (CameraX, ZXing, File)  [██████████] 100%  ✅ LISTO ║
-║  FASE 7  Seguridad Scoped Storage + FileProvider [██████████] 100%  ✅ LISTO ║
-║                                                                              ║
-║  ESTADO FINAL: MVP COMPLETO, AUDITADO Y APTO PARA ENTREGA EV2 / NOTA 7 ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
+### Arranque determinista (`MainActivity.onCreate`)
+1. **Carga nativa SQLCipher:** ejecuta `System.loadLibrary("sqlcipher")` antes de instanciar Room.
+2. **Canales y permisos de notificación:** inicializa `GsmNotificationHelper.crearCanalesNotificacion`, solicita `POST_NOTIFICATIONS` en API 33+ y registra el token FCM en `SharedPreferences("gsm_fcm_prefs")`.
+3. **Deep Linking desde Push:** lee `EXTRA_SOLICITUD_ID` tanto en `onCreate` como en `onNewIntent` para abrir directamente `DetalleSolicitudScreen`.
+4. **Inicialización del grafo de datos:** instancia `GsmDatabase.getInstance`, inicializa `AppwriteClient.initialize(...)` con credenciales de `BuildConfig` y construye `UsuarioRepository` + `GsmRepository`.
+5. **Sincronización bidireccional en vivo:** lanza `gsmRepo.iniciarSincronizacionBidireccional(lifecycleScope)`.
+6. **Inyección MVVM:** crea `AuthViewModel`, `SolicitudViewModel`, `DetalleSolicitudViewModel` y `AdminDashboardViewModel` con `GsmViewModelFactory` (inyectando `gsm_session_prefs` para restaurar sesión activa) y renderiza `AppNavigation`.
 
----
+### Controlador de navegación de 4 pestañas (`AppNavigation.kt`)
 
-## 🐣 3. Conceptos básicos explicados fácil (para estudiantes y principiantes)
-
-Si eres estudiante o estás aprendiendo Android, estos son los 6 conceptos clave que usa este proyecto explicados en lenguaje simple:
-
-### 1. ¿Qué es Jetpack Compose?
-Es la forma moderna que tiene Android para hacer interfaces gráficas usando solo código Kotlin. En vez de escribir archivos `.xml`, escribes funciones marcadas con `@Composable` (como `Text()`, `Button()`, `Row()`, `Column()`). Si una variable cambia, Compose redibuja la pantalla automáticamente.
-
-### 2. ¿Qué es MVVM?
-Es una regla para ordenar el código y que no quede todo desordenado en un solo archivo:
-* **Model (Modelo):** Los datos puros (un `Usuario`, una `Solicitud`).
-* **View (Vista):** Las pantallas y botones (lo que el usuario ve y toca).
-* **ViewModel:** El "cerebro intermedio". La pantalla solo le avisa al ViewModel: *"el usuario pulsó el botón Guardar"*; el ViewModel hace los cálculos y actualiza la pantalla.
-
-### 3. ¿Qué es Room y SQLite?
-SQLite es una base de datos pequeña que viene dentro de todos los teléfonos Android. Room es una librería oficial de Google que nos permite consultar SQLite usando clases de Kotlin en lugar de escribir consultas SQL complicadas a mano.
-
-### 4. ¿Qué es Scoped Storage y por qué importa?
-Desde Android 10+, las aplicaciones no pueden leer libremente cualquier carpeta del teléfono por motivos de privacidad. Cada app tiene una carpeta privada (`context.filesDir`). Si seleccionas una foto con el selector del sistema, Android te da un permiso temporal; para que no se borre al cerrar la app, **copiamos el archivo a nuestra carpeta privada**. Así persiste para siempre.
-
-### 5. ¿Qué es FileProvider?
-Es un componente de seguridad de Android. Si quieres compartir un archivo o imagen con otra app (por ejemplo, mandar el código QR a WhatsApp o abrir un PDF en Google Drive), no puedes pasar la ruta directa del disco (`/data/user/...`). El `FileProvider` genera un enlace seguro (`content://...`) con permisos temporales para la app receptora.
-
-### 6. ¿Qué es el principio KISS?
-Significa **Keep It Simple, Stupid** (Mantenlo simple y directo). En este proyecto evitamos librerías gigantescas innecesarias, código rebuscado o arquitecturas sobrecargadas. Cada clase se puede leer, entender y defender frente a una comisión evaluadora en 5 minutos.
+| Pestaña | Pantallas asociadas | Alcance funcional |
+| :--- | :--- | :--- |
+| **1. Bandeja** | `BandejaScreen`, `CrearSolicitudScreen`, `DetalleSolicitudScreen` | Bandeja activa reactiva, filtros avanzados por rol, creación de ticket, detalle y edición inline. |
+| **2. Mensajes** | `BandejaMensajesScreen`, `ChatTicketScreen` | Centro de mensajería en tiempo real estilo WhatsApp con soporte de notas internas. |
+| **3. Pases QR** | `WalletTicketsScreen`, `PlanesSoporteScreen`, `QrScannerModal` | Billetera QR Apple Wallet, escáner CameraX/ML Kit y contratación de planes Flow. |
+| **4. Perfil** | `PerfilScreen`, `MiEmpresaScreen`, `ArchivoTicketsScreen`, `AdminDashboardScreen`, `GestionUsuariosScreen` | Perfil/clave, equipo empresa, archivo histórico remoto, KPIs SLA y administración de cuentas. |
 
 ---
 
-## 📁 4. Cómo está organizado el código (Estructura de Carpetas)
-
-El código se encuentra en `app/src/main/java/com/example/gsm/` (y pruebas en `app/src/test/` y `app/src/androidTest/`):
+## 📁 4. Estructura de Carpetas y Responsabilidades
 
 ```text
 GSM/
-├── keystore/
-│   └── gsm-release.jks                       # Llave de firma Release
-├── functions/
-│   └── index.js                              # Cloud Functions v2 para push FCM
-├── app/release/
-│   └── app-release.apk                       # APK Release firmado
-└── app/src/main/java/com/example/gsm/
-    ├── data/                                 # CAPA DE DATOS Y PERSISTENCIA
-    │   ├── local/                            # SQLite cifrado (Room + SQLCipher v4)
-    │   │   ├── dao/                          # EvidenciaDao, HistorialDao, NotificacionDao, SolicitudDao, UsuarioDao
-    │   │   ├── entity/                       # EvidenciaEntity, HistorialEntity, NotificacionEntity, SolicitudEntity, UsuarioEntity
-    │   │   └── GsmDatabase.kt                # Base cifrada AES-256 + migraciones 1->4 + datos demo
-    │   ├── mapper/                           # HistorialMapper, SolicitudMapper, UsuarioMapper
-    │   ├── model/                            # Solicitud, Usuario, Historial, PlanSoporte, Enums
-    │   ├── remote/                           # Clientes remotos (Firestore, Appwrite y Retrofit Flow)
-    │   │   ├── AppwriteClient.kt             # Inicialización SDK Appwrite Storage
-    │   │   ├── FirebaseClient.kt             # Instancia Firestore
-    │   │   └── flow/                         # FlowApiService.kt, FlowModels.kt, FlowSigner.kt (HMAC-SHA256)
-    │   └── repository/                       # Reglas de negocio y sincronización
-    │       ├── AppwriteStorageRepository.kt  # Subida de evidencias a Appwrite
-    │       ├── EvidenciaRepository.kt        # Validación de tipos y tamaños (15 MB)
-    │       ├── FirebaseSolicitudRepository.kt# Listeners Firestore y conteo remoto
-    │       ├── FlowPaymentRepository.kt      # Órdenes Flow vía Retrofit + fallback sandbox Vercel
-    │       ├── GsmRepository.kt              # Repositorio fachada central + RBAC
-    │       ├── GsmSyncCoordinator.kt         # Sync bidireccional Firestore <-> Room y cola offline
-    │       ├── HistorialRepository.kt        # Auditoría y filtro de notas internas
-    │       ├── NotificacionRepository.kt     # Alertas nativas e internas
-    │       ├── SolicitudLocalRepository.kt   # SLA y operaciones CRUD Room
-    │       └── UsuarioRepository.kt          # Login, perfiles, empresa y respaldo en Firestore
-    ├── security/                             # Cifrado de campos AES-256-GCM y KeyManager
-    ├── service/                              # GsmFirebaseMessagingService.kt (FCM Push)
-    ├── ui/
-    │   ├── view/
-    │   │   ├── components/                   # EncabezadoPantalla, FeedbackMotion, QrNoEncontradoDialog, QrScannerModal, SkeletonLoading, TarjetaSolicitudItem, VisorEvidenciaModal
-    │   │   ├── navigation/                   # AppNavigation.kt (barra inferior, Crossfade y conectividad)
-    │   │   └── screens/
-    │   │       ├── admin/                    # AdminDashboardScreen, GestionUsuariosScreen + componentes/
-    │   │       ├── auth/                     # LoginScreen, FormularioRegistroCliente, CambiarPasswordObligatorioScreen
-    │   │       └── usuario/                  # BandejaScreen, BandejaMensajesScreen, ArchivoTicketsScreen, CrearSolicitudScreen, DetalleSolicitudScreen, ChatTicketScreen, WalletTicketsScreen, PlanesSoporteScreen, PerfilScreen, MiEmpresaScreen + componentes/
-    │   └── viewmodel/                        # AdminDashboardViewModel, AuthViewModel, DetalleSolicitudViewModel, SolicitudViewModel, GsmViewModelFactory
-    ├── util/                                 # FileUtil, Formateadores, GsmNotificationHelper, QrCodeUtil
-    └── MainActivity.kt                       # Punto de entrada y canales FCM
+├── keystore/gsm-release.jks                  # Keystore para firma Release
+├── functions/index.js                        # Cloud Functions v2 (notificarAsignacionTicket, notificarNuevoMensajeChat)
+├── docs/designs/                             # Especificaciones de diseño (EGM / SDD)
+└── app/src/
+    ├── main/java/com/example/gsm/
+    │   ├── data/
+    │   │   ├── local/
+    │   │   │   ├── dao/                      # EvidenciaDao, HistorialDao, NotificacionDao, SolicitudDao, UsuarioDao
+    │   │   │   ├── entity/                   # 5 entidades Room (@Entity)
+    │   │   │   ├── model/                    # DTOs de agregación (ConteoPorTecnicoDto)
+    │   │   │   └── GsmDatabase.kt            # BD SQLCipher v5 + migraciones 1→5 + siembra demo
+    │   │   ├── mapper/                       # HistorialMapper, SolicitudMapper, UsuarioMapper
+    │   │   ├── model/                        # Solicitud, Usuario, Historial, PlanSoporte, Enums (Rol, Estado, Prioridad, Categoria)
+    │   │   ├── remote/
+    │   │   │   ├── AppwriteClient.kt         # Singleton Appwrite Storage SDK
+    │   │   │   ├── FirebaseClient.kt         # Singleton FirebaseFirestore
+    │   │   │   └── flow/                     # FlowApiService.kt, FlowModels.kt, FlowSigner.kt (HMAC-SHA256)
+    │   │   └── repository/
+    │   │       ├── AppwriteStorageRepository.kt
+    │   │       ├── EvidenciaRepository.kt
+    │   │       ├── FirebaseSolicitudRepository.kt
+    │   │       ├── FlowPaymentRepository.kt
+    │   │       ├── GsmRepository.kt          # Facade central + reglas RBAC
+    │   │       ├── GsmSyncCoordinator.kt     # Sync Firestore <-> Room + anti-eco + cola offline Appwrite
+    │   │       ├── HistorialRepository.kt
+    │   │       ├── NotificacionRepository.kt
+    │   │       ├── SolicitudLocalRepository.kt
+    │   │       └── UsuarioRepository.kt
+    │   ├── security/                         # GsmCryptoManager (AES-256-GCM) y SecurityKeyManager (SQLCipher key)
+    │   ├── service/                          # GsmFirebaseMessagingService.kt (FCM Push)
+    │   ├── ui/
+    │   │   ├── view/                         # components/, navigation/, screens/{admin,auth,splash,usuario}/
+    │   │   └── viewmodel/                    # 4 ViewModels + GsmViewModelFactory
+    │   ├── util/                             # FileUtil (Scoped Storage + LruCache 16MB), QrCodeUtil, GsmNotificationHelper
+    │   └── MainActivity.kt
+    ├── test/java/com/example/gsm/            # 24 tests unitarios + fakes/ (FakeSolicitudDao, FakeUsuarioDao, FakeFlowApiService)
+    └── androidTest/java/com/example/gsm/ui/  # LoginFormUiTest, CambiarPasswordFormUiTest
 ```
 
 ---
 
-## 🔄 5. Cómo viaja la información dentro de la app (Flujo de Datos)
-
-El flujo de información respeta una dirección estricta y segura:
+## 🔄 5. Flujo de Datos, Offline-First y Sincronización Bidireccional
 
 ```text
-┌────────────────────────────────────────────────────────────────────────┐
-│ 1. PANTALLA (Compose): El usuario toca "Escanear QR" o "Enviar Mensaje"│
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Notifica el evento al ViewModel
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ 2. VIEWMODEL: Valida los datos y ejecuta una corrutina (viewModelScope) │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Invoca la regla de negocio
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ 3. REPOSITORY: Valida el rol con require(...) y verifica la seguridad  │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Ejecuta la consulta SQL
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ 4. ROOM DAO: Lee o escribe en SQLite de forma asíncrona                │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │ Devuelve el resultado
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│ 5. PANTALLA: Se actualiza sola inmediatamente gracias al estado reactivo│
-└────────────────────────────────────────────────────────────────────────┘
+  [Compose UI] ──(evento)──► [ViewModel (viewModelScope)] ──► [GsmRepository (Facade + require RBAC)]
+       ▲                                                               │
+       │                                      ┌────────────────────────┴────────────────────────┐
+       │                                      ▼                                                 ▼
+  (State / Flow)                    [Room DAOs + SQLCipher]                          [GsmSyncCoordinator]
+                                    Escritura local inmediata                        ├── FirebaseSolicitudRepository (Firestore)
+                                    (0ms dependencia de red)                         └── AppwriteStorageRepository (cola diferida)
 ```
 
----
-
-## 👥 6. Los 3 roles y lo que puede hacer cada uno (Matriz RBAC)
-
-La aplicación implementa un control de acceso basado en roles (**RBAC - Role Based Access Control**) estricto tanto a nivel visual como en el repositorio:
-
-| Acción / Funcionalidad | 👤 Cliente | 👔 Administrador | 🔧 Técnico |
-| :--- | :---: | :---: | :---: |
-| **Crear solicitudes de soporte** | ✅ **SÍ (Único)** | ❌ No | ❌ No |
-| **Guardar solicitudes en borrador** | ✅ SÍ | ❌ No | ❌ No |
-| **Ver solicitudes** | Solo las suyas | Todas | Solo las asignadas a él |
-| **Billetera de Pases QR (Wallet)** | ✅ SÍ | ✅ SÍ | ✅ SÍ |
-| **Clasificar categoría y prioridad SLA** | ❌ No | ✅ SÍ | ❌ No |
-| **Asignar / Reasignar técnico** | ❌ No | ✅ SÍ | ❌ No |
-| **Cancelar solicitud** | ❌ No | ✅ SÍ | ❌ No |
-| **Registrar avance técnico en el chat** | ❌ No | ✅ SÍ | ✅ SÍ |
-| **Escribir Notas Internas (Ocultas)** | ❌ No | ✅ SÍ | ✅ SÍ |
-| **Solicitar información adicional** | ❌ No | ❌ No | ✅ SÍ |
-| **Responder información solicitada** | ✅ SÍ | ❌ No | ❌ No |
-| **Resolver solicitud** | ❌ No | ❌ No | ✅ SÍ |
-| **Confirmar cierre definitivo de ticket**| ✅ SÍ | ❌ No | ❌ No |
-| **Solicitar reapertura de ticket** | ✅ SÍ | ❌ No | ❌ No |
-| **Ver panel de métricas operativas** | ❌ No | ✅ SÍ | ❌ No |
-| **Crear usuarios y asignar roles** | ❌ No | ✅ SÍ | ❌ No |
-| **Editar su propio perfil (nombre/tel)** | ✅ SÍ | ✅ SÍ | ✅ SÍ |
+### Garantías de ingeniería en `GsmSyncCoordinator.kt`
+- **Prevención de ANRs:** los listeners de Firestore (`callbackFlow`) ejecutan mapeo, descifrado AES-GCM y escrituras en Room sobre `flowOn(Dispatchers.IO)` con `.limit(100)`.
+- **Anti-eco de notificaciones:** `timestampsPropios: ConcurrentHashMap<String, Long>` registra el timestamp local de cada cambio propio; si el snapshot remoto regresa dentro de una ventana de `5_000 ms`, suprime la auto-notificación.
+- **Carga inicial silenciosa e idempotencia:** una bandera `cargaInicial` evita disparar alertas masivas al abrir la app, y `historialRepo.registrarSiNoExiste(...)` impide duplicar mensajes en chat.
+- **Reintento automático de evidencias:** cada snapshot de Firestore dispara `sincronizarEvidenciasPendientes()` (protegido con `@Volatile private var sincronizandoEvidencias`) para subir a Appwrite adjuntos guardados sin internet.
 
 ---
 
-## 🔁 7. Ciclo de vida de una solicitud (Máquina de Estados)
+## 👥 6. Control de Acceso (Matriz RBAC) y Guardas de Dominio
 
-Cada solicitud transita por estados controlados según la norma del caso:
+La aplicación aplica **RBAC (Role-Based Access Control)** tanto en la UI como en las precondiciones `require(...)` de `GsmRepository.kt`:
+
+| Acción / Operación | 👤 Cliente | 👔 Admin | 🔧 Técnico | Regla verificada en `GsmRepository` / ViewModel |
+| :--- | :---: | :---: | :---: | :--- |
+| **Crear solicitud (`crearSolicitud`)** | ✅ Único | ❌ | ❌ | Exige `titulo`, `descripcion`, `!referencia.isNullOrBlank()` y cuota `ticketsDisponibles > 0` (descuenta por empresa). |
+| **Editar info (`actualizarInformacionSolicitud`)** | ✅ | ✅ | ✅ | Valida título y descripción; actualiza `referencia`, registra evento `EDICION` y sincroniza Firestore. |
+| **Ver solicitudes en Bandeja** | Empresa | Todas | Asignadas | `SolicitudViewModel` acota a `idsEmpresa` (`CLIENTE`), todas (`ADMINISTRADOR`) o `tecnicoId` (`TECNICO`). |
+| **Filtros avanzados (`BarraFiltrosBandeja`)** | Estado/Texto | Todos | Estado/Texto | Admin filtra por `clienteFiltroId`, `estadoFiltro`, `prioridadFiltro`, `tecnicoFiltroId`, `soloAtrasadas` y `ordenarPorSla`. |
+| **Clasificar y priorizar (`clasificarYPriorizar`)** | ❌ | ✅ Único | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; mueve a `EN_REVISION` y recalcula SLA. |
+| **Asignar / reasignar técnico (`asignarTecnico`)** | ❌ | ✅ Único | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; pasa a `ASIGNADA` (o revierte en `desasignarTecnico`). |
+| **Registrar avance (`registrarAvance`)** | ❌ | ✅ | ✅ | `TECNICO` o `ADMINISTRADOR`; pasa a `EN_PROCESO` y permite adjuntar evidencia. |
+| **Notas internas privadas** | ❌ | ✅ | ✅ | Guardadas con `esComentarioInterno = true`; excluidas en Room (`WHERE esComentarioInterno = 0`) para clientes. |
+| **Pedir info adicional (`solicitarInformacion`)** | ❌ | ✅ | ✅ | Pasa a `PENDIENTE_INFORMACION` con motivo obligatorio. |
+| **Responder info (`responderInformacion`)** | ✅ Único | ❌ | ❌ | `require(cliente.rol == RolUsuario.CLIENTE)`; devuelve a `EN_REVISION` o `EN_PROCESO`. |
+| **Proponer solución (`registrarResolucion`)** | ❌ | ✅ | ✅ | Exige texto de solución; marca `RESUELTA` y registra `fechaResolucion`. |
+| **Confirmar cierre (`confirmarCierre`)** | ✅ | ✅ | ❌ | `CLIENTE` o `ADMINISTRADOR`; registra conformidad, calificación (`1..5`) y estado `CERRADA`. |
+| **Pedir reapertura (`solicitarReapertura`)** | ✅ Único | ❌ | ❌ | Solo `CLIENTE` desde `RESUELTA` o `CERRADA`; retorna a `EN_REVISION`. |
+| **Cancelar (`cancelar` / `solicitarCancelacion`)** | Dueño | ✅ | ❌ | Exige motivo; pasa a `CANCELADA` y detiene métricas de atraso SLA. |
+| **Dashboard SLA y CRUD Usuarios** | ❌ | ✅ Único | ❌ | Acceso exclusivo `ADMINISTRADOR` (`AdminDashboardScreen`, `GestionUsuariosScreen`). |
+
+---
+
+## 🔁 7. Ciclo de Vida de Solicitudes (8 Estados) y Cálculo SLA
+
+Los estados reales definidos en `EstadoSolicitud.kt` y gestionados por `GsmRepository.kt` son exactamente **8**:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> NUEVA: Cliente envía solicitud
-    [*] --> BORRADOR: Cliente guarda sin enviar
-    BORRADOR --> NUEVA: Cliente completa y envía
-
-    NUEVA --> ASIGNADA: Administrador asigna técnico y prioridad
-    NUEVA --> CANCELADA: Administrador rechaza solicitud
-
-    ASIGNADA --> EN_PROCESO: Técnico comienza los trabajos
-    EN_PROCESO --> PENDIENTE_INFORMACION: Técnico pide datos al cliente
-    PENDIENTE_INFORMACION --> EN_PROCESO: Cliente responde en el chat
-
-    EN_PROCESO --> RESUELTA: Técnico finaliza el trabajo
-    RESUELTA --> CERRADA: Cliente confirma conformidad
-    RESUELTA --> EN_PROCESO: Cliente solicita reapertura (disconformidad)
-
+    [*] --> RECIBIDA: Cliente envía formulario (crearSolicitud)
+    RECIBIDA --> EN_REVISION: Admin clasifica y prioriza
+    EN_REVISION --> PENDIENTE_INFORMACION: Técnico o Admin pide datos
+    PENDIENTE_INFORMACION --> EN_REVISION: Cliente responde sin técnico
+    PENDIENTE_INFORMACION --> EN_PROCESO: Cliente responde con técnico asignado
+    EN_REVISION --> ASIGNADA: Admin asigna técnico responsable
+    ASIGNADA --> EN_PROCESO: Técnico registra avance
+    EN_PROCESO --> PENDIENTE_INFORMACION: Técnico requiere antecedentes
+    EN_PROCESO --> RESUELTA: Técnico o Admin documenta solución
+    RESUELTA --> CERRADA: Cliente confirma conformidad (o Admin cierra)
+    RESUELTA --> EN_REVISION: Cliente solicita reapertura
+    CERRADA --> EN_REVISION: Cliente solicita reapertura
+    RECIBIDA --> CANCELADA: Anulación con motivo
+    EN_REVISION --> CANCELADA: Anulación con motivo
+    ASIGNADA --> CANCELADA: Anulación con motivo
+    EN_PROCESO --> CANCELADA: Anulación con motivo
     CERRADA --> [*]
     CANCELADA --> [*]
 ```
 
-### ⏱️ Tiempos Límite de Atención (SLA)
-El sistema calcula la fecha límite automáticamente según la prioridad fijada por el Administrador:
+### Cálculo automático de SLA (`SolicitudLocalRepository.calcularSlaFechaLimite`)
 
-| Prioridad | Plazo de Resolución Máximo | Color en la App |
-| :--- | :--- | :---: |
-| **CRITICA** | **6 horas** | 🔴 Rojo Alerta |
-| **ALTA** | **24 horas** (1 día) | 🟠 Naranja |
-| **MEDIA** | **72 horas** (3 días) | 🔵 Azul |
-| **BAJA** | **168 horas** (7 días) | ⚪ Gris Neutro |
-
----
-
-## 🚀 8. Funcionalidades Principales y Módulos Nativos
-
-### 📷 8.1. Escáner QR Nativo con CameraX y ML Kit
-* **Archivo:** [`QrScannerModal.kt`](app/src/main/java/com/example/gsm/ui/view/components/QrScannerModal.kt)
-* **Cómo funciona:** Usa la librería oficial de Android Jetpack **CameraX** junto a **Google ML Kit Barcode Scanning**. Analiza los fotogramas en vivo a 30 FPS mediante un hilo de ejecución secundario (`Executors.newSingleThreadExecutor()`).
-* **Permisos dinámicos:** Solicita permisos de cámara en caliente usando `ActivityResultContracts.RequestPermission()`.
-* **Animación de No Encontrado ([`QrNoEncontradoDialog.kt`](app/src/main/java/com/example/gsm/ui/view/components/QrNoEncontradoDialog.kt)):** Si el código QR escaneado no existe o fue eliminado, despliega un diálogo con sacudida breve (`shakeOnError`), resaltando el código leído y ofreciendo un botón de *"Reintentar Escaneo"*.
-* **Botones para Emulador (1 Clic):** Para evaluar la app en emuladores de PC sin cámara web, incluye botones de prueba directa (`1001`, `1002` y `No Existe ❌`).
+| Prioridad (`PrioridadSolicitud`) | Plazo máximo de resolución | Indicador de atraso |
+| :--- | :--- | :--- |
+| **`URGENTE`** | **6 horas** | Se marca atrasada si `fechaLimite < ahora` y no está en estado terminal (`RESUELTA`, `CERRADA`, `CANCELADA`). |
+| **`ALTA`** | **24 horas** (1 día) | Ídem |
+| **`MEDIA`** | **72 horas** (3 días) | Ídem |
+| **`BAJA`** | **168 horas** (7 días) | Ídem |
 
 ---
 
-### 🎟️ 8.2. Billetera de Pases Digitales (Apple Wallet Style)
-* **Archivos:** [`WalletTicketsScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/usuario/WalletTicketsScreen.kt) y [`TarjetaWalletTicket.kt`](app/src/main/java/com/example/gsm/ui/view/screens/usuario/componentes/TarjetaWalletTicket.kt)
-* **Diseño troquelado:** Cada solicitud se dibuja como un pase de evento con muescas semicirculares y línea punteada generada por Canvas (`PathEffect.dashPathEffect`).
-* **Generación Offline de QR:** Genera un mapa de bits nítido de 512x512 píxeles mediante el motor de **ZXing** sin consultar internet.
-* **Compartir QR por WhatsApp:** El botón *"Compartir"* genera la imagen PNG del código QR y la adjunta a WhatsApp o correo mediante un `FileProvider` seguro (`ACTION_SEND`).
+## 🚀 8. Módulos Nativos, Scoped Storage y UX
+
+- **Escáner QR Nativo (`QrScannerModal.kt`):** CameraX (`camera2`, `lifecycle`, `view`) + Google ML Kit Barcode Scanning en hilo dedicado (`Executors.newSingleThreadExecutor()`), permiso dinámico de cámara, diálogo animado con sacudida (`QrNoEncontradoDialog.kt`) ante QR inválido y botones rápidos (`1001`, `1002`, `No Existe`) para pruebas en emulador sin cámara.
+- **Billetera QR (`WalletTicketsScreen.kt`, `TarjetaWalletTicket.kt`):** tarjetas troqueladas estilo Apple Wallet dibujadas con `Canvas` (`PathEffect.dashPathEffect`) y generación offline de bitmap QR `512x512` con ZXing.
+- **Persistencia Permanente de Archivos y Caché (`FileUtil.kt`):** copia inmediatamente `content://` del selector del sistema a almacenamiento privado interno (`context.filesDir/evidencias/evi_<ts>_<nombre>`), comprime imágenes (`image/*`) a máximo `1600px` en **JPEG 82%** y mantiene un `LruCache<String, Bitmap>` de **16 MB** en RAM (`Dispatchers.IO`) para scroll fluido en chat e historial.
+- **Visor In-App (`VisorEvidenciaModal.kt`):** previsualiza imágenes, abre logs/texto con fuente monoespaciada y delega documentos (`PDF`, Office) mediante `FileProvider`.
+- **Chat y Notas Internas (`ChatTicketScreen.kt`, `ChatConversacionTicket.kt`):** burbujas conversacionales en tiempo real vía Firestore (`solicitudes/{codigo}/historial`), con interruptor de nota interna en ámbar (`#FFF8E1`) oculta para clientes.
+- **Onboarding, Cambio Obligatorio y Gestión de Empresa (`CambiarPasswordObligatorioScreen.kt`, `MiEmpresaScreen.kt`, `GestionUsuariosScreen.kt`):** alta de clientes con estado `INACTIVA` hacia Flow, cambio forzado cuando `debeCambiarPassword == true` (clave temporal `DEFAULT_PASSWORD = "GSMPass12345"`), y cuota compartida de tickets por razón social (`descontarTicketEmpresa`).
 
 ---
 
-### 📎 8.3. Adjuntar Evidencias Reales y Persistencia Scoped Storage
-* **Archivo:** [`FileUtil.kt`](app/src/main/java/com/example/gsm/util/FileUtil.kt)
-* **Selector Nativo del Sistema:** Emplea `ActivityResultContracts.GetContent()` con filtro universal `*/*`. Acepta cualquier formato (JPG, PNG, WEBP, PDF, TXT, LOG, CSV, XLSX, DOCX, ZIP).
-* **Solución de Seguridad Android (Scoped Storage):** Al seleccionar un archivo externo, Android otorga permisos de lectura temporales que expiran al cerrar la aplicación. GSM copia de inmediato los bytes del archivo a su carpeta privada permanente:
-  ```text
-  context.filesDir/evidencias/evi_{timestamp}_{nombre}
-  ```
-  De esta forma, **los archivos nunca se pierden**, pueden abrirse incluso tras reiniciar el teléfono y funcionan 100% offline.
-* **Límite de Tamaño:** Configurado en **15 MB** por archivo con formateo automático (`KB` / `MB`).
+## 🧠 9. Los ViewModels y Gestión de Estado Reactivo
+
+| ViewModel | Estados principales (`mutableStateOf` con `private set` / `StateFlow`) | Lógica y optimizaciones clave |
+| :--- | :--- | :--- |
+| **`AuthViewModel`** | `usuarioActual`, `equipoEmpresa`, `cargando`, `registrando`, `guardandoPerfil`, `cambiandoPasswordObligatorio`, `mensajeError`, `errorRegistro` | Persiste `ultimo_usuario_id` en `gsm_session_prefs` y restaura sesión al abrir si `activo == true`; valida registro (`pass.length >= 6`), actualiza perfiles y planes (`actualizarPlanUsuario`). |
+| **`SolicitudViewModel`** | `listaSolicitudes`, `solicitudesActivas`, `solicitudesArchivadas`, `estadoFiltro`, `prioridadFiltro`, `clienteFiltroId`, `tecnicoFiltroId`, `soloAtrasadas`, `textoBusqueda`, `notificaciones`, `errorSync` | Cancela el `Job` activo (`busquedaActual?.cancel()`) antes de recolectar nuevo `Flow` de Room; mantiene `listaBaseRol` en memoria para búsqueda instantánea sin reconsultar SQLite por cada tecla; resuelve `idsEmpresa` para cuentas pyme. |
+| **`DetalleSolicitudViewModel`** | `solicitudActual`, `historial`, `evidencias`, `tecnicosDisponibles`, `mensaje`, `cargando` | Inicia listener del chat en vivo (`iniciarSincronizacionHistorial`), ejecuta transiciones RBAC, edición inline (`actualizarInformacion` con `nuevaReferencia`) y carga múltiple de evidencias. |
+| **`AdminDashboardViewModel`** | `recibidas`, `enRevision`, `pendientesInfo`, `asignadas`, `enProceso`, `resueltas`, `cerradas`, `canceladas`, `atrasadas`, `prioridadBaja..Urgente`, `porTecnico`, `promedioCsat`, `totalRemoto`, `listaUsuarios` | Recolecta en paralelo los `Flow` de Room para los 8 estados, 4 prioridades, carga por técnico y CSAT promedio, más el conteo remoto agregado desde Firestore (`totalRemoto`). |
 
 ---
 
-### 👁️ 8.4. Visor de Archivos e Imágenes In-App
-* **Archivo:** [`VisorEvidenciaModal.kt`](app/src/main/java/com/example/gsm/ui/view/components/VisorEvidenciaModal.kt)
-* Permite inspeccionar evidencias sin necesidad de abandonar la aplicación:
-  - **Imágenes:** Decodifica y renderiza el archivo en pantalla usando `BitmapFactory.decodeFile()` y `asImageBitmap()`.
-  - **Logs y Archivos de Texto:** Abre una caja de visualización con tipografía monospace estilo terminal para leer reportes de errores.
-  - **Documentos (PDF, Office):** Muestra ficha técnica con peso y fecha, e incorpora el botón **"Abrir con App Externa"** que usa `FileProvider` para enviarlo a visores del sistema con permisos seguros.
+## 🧪 10. Datos Precargados (Cuentas y Tickets Demo Offline)
 
----
-
-### 💬 8.5. Chat Estilo WhatsApp con Notas Internas Unificadas
-* **Archivo:** [`ChatConversacionTicket.kt`](app/src/main/java/com/example/gsm/ui/view/screens/usuario/componentes/ChatConversacionTicket.kt)
-* **Burbujas Conversacionales:** Verde suave a la derecha para mensajes propios con doble check (`✓✓`) y blanco a la izquierda para mensajes recibidos con badge de autor.
-* **Interruptor de Nota Interna:** Ubicado directamente sobre la caja de redacción del mensaje.
-  - Si el **Administrador** o el **Técnico** activan el interruptor: la caja se ilumina en color ámbar (`#FFF8E1`), el ícono cambia a candado cerrado y el comentario se guarda como nota interna (`esComentarioInterno = 1`).
-  - **Privacidad Garantizada:** La base de datos Room (`HistorialDao`) filtra automáticamente las notas internas para que **el Cliente nunca las reciba ni las visualice**.
-
----
-
-### 🔐 8.6. Recuperación de Contraseñas y Edición de Perfil
-* **Login ([`LoginScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/auth/LoginScreen.kt)):** Diálogo modal de restablecimiento directo donde el usuario ingresa su correo y su nueva clave con validación de coincidencia y guardado inmediato en SQLite.
-* **Perfil ([`PerfilScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/usuario/PerfilScreen.kt)):** Permite editar el nombre completo, teléfono y empresa con actualización reactiva instantánea en la sesión activa y persistencia en Room.
-
----
-
-### 👑 8.7. Gestión de Usuarios y Creación de Cuentas por el Administrador
-* **Archivo:** [`GestionUsuariosScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/admin/GestionUsuariosScreen.kt)
-* **Pantalla Dedicada:** Accesible desde el perfil del Administrador y desde el panel de Métricas.
-* **Tarjetas Resumen y Filtros:** Muestra contadores interactivos por rol (Clientes, Técnicos, Administradores) con buscador por nombre, correo o empresa y menú de acciones por cuenta.
-* **Alta de Usuarios con Chips:** Formulario modal para crear cuentas con validación de correo único, contraseña y selector de rol RBAC mediante `FilterChip`.
-
----
-
-### 🌐 8.8. Plataforma Web y Landing de Trazabilidad (Vercel)
-* **Enlace Oficial:** [`https://gsm-web-delta.vercel.app/`](https://gsm-web-delta.vercel.app/)
-* **Hosting e Infraestructura:** Desplegado de forma continua en **Vercel** con certificado SSL / HTTPS activo.
-* **Integración al Ecosistema:** Funciona como portal público de divulgación y presentación para pymes y empresas de servicios TI. Permite a cualquier evaluador o cliente comprender la matriz de roles, la generación de pases digitales y el flujo de resolución de solicitudes antes de instalar la app nativa en su teléfono Android.
-
----
-
-### 🔔 8.9. Notificaciones Push Nativas y Firebase Cloud Messaging (FCM)
-* **Archivos:** [`GsmFirebaseMessagingService.kt`](app/src/main/java/com/example/gsm/service/GsmFirebaseMessagingService.kt) y [`GsmNotificationHelper.kt`](app/src/main/java/com/example/gsm/util/GsmNotificationHelper.kt)
-* **Recepción Multi-estado:** Maneja cargas remotas de Firebase Cloud Messaging tanto cuando la app está abierta (foreground), en segundo plano (background) o cerrada/terminada por el sistema.
-* **Canales Nativos de Android (API 26+):** Separa el tráfico en dos canales configurables:
-  - `gsm_channel_tickets`: Notificaciones de alta prioridad para cambios de estado, asignaciones de técnico y alertas de resolución.
-  - `gsm_channel_chat`: Mensajes directos y notas de soporte en tiempo real.
-* **Permisos Modernos (Android 13+):** Solicita reactivamente el permiso `POST_NOTIFICATIONS` en tiempo de ejecución en `MainActivity.kt`.
-* **Navegación Profunda (Deep Linking):** Al presionar una notificación emergente en la bandeja del sistema operativo, la app resuelve el ticket y abre directamente su ficha sin pasar por menús intermedios.
-* **Disparo Local Automático:** Cada evento registrado en `NotificacionRepository.kt` activa una alerta nativa Heads-up con sonido y vibración.
-
----
-
-### 💳 8.10. Pasarela de Pagos Flow Chile y Planes SLA
-* **Archivos:** [`FlowPaymentRepository.kt`](app/src/main/java/com/example/gsm/data/repository/FlowPaymentRepository.kt) y [`PlanesSoporteScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/usuario/PlanesSoporteScreen.kt)
-* **Integración Oficial Flow:** Permite contratar o renovar paquetes de soporte técnico (`PLUS`, `PRO`, `MAX`) calculando monto, orden de compra y firma digital HMAC-SHA256.
-* **Apertura Segura con Android Custom Tabs:** Lanza la pasarela en una pestaña nativa segura (`androidx.browser.customtabs`) sin sacar al usuario de la aplicación.
-* **Simulador de Sandbox en Vercel:** Conectado directamente a la plataforma web oficial en Vercel para pruebas completas de pasarela (`https://gsm-web-delta.vercel.app/planes/simulador`) con webhooks de confirmación (`/api/flow/confirm` y `/api/flow/confirmacion`).
-
----
-
-### 👤 8.11. Registro de Nuevos Clientes y Onboarding de Suscripción
-* **Archivos:** [`LoginScreen.kt`](app/src/main/java/com/example/gsm/ui/view/screens/auth/LoginScreen.kt), [`FormularioRegistroCliente.kt`](app/src/main/java/com/example/gsm/ui/view/screens/auth/FormularioRegistroCliente.kt) y [`UsuarioRepository.kt`](app/src/main/java/com/example/gsm/data/repository/UsuarioRepository.kt)
-* **Autoregistro de Clientes:** Formulario moderno para clientes pyme solicitando nombre completo, correo corporativo, razón social, teléfono y clave con confirmación.
-* **Flujo de Suscripción Diferenciado (KISS):**
-  - **Cuentas Mock de Prueba:** Mantienen su plan `PRO` activo y tickets precargados para demostraciones académicas inmediatas.
-  - **Usuarios Nuevos:** Se inicializan con estado de suscripción `INACTIVA` y son guiados de forma natural a la pantalla de planes para contratar vía Flow.
-* **Persistencia Dinámica de Tickets:** Comprobación en `SolicitudLocalRepository.kt` que garantiza que los tickets creados por usuarios nuevos conserven su autoría (`clienteId`) en SQLite y se sincronicen con el Administrador.
-
----
-
-### 🛡️ 8.12. Cifrado Nativo de Base de Datos con SQLCipher
-* **Archivo:** [`GsmDatabase.kt`](app/src/main/java/com/example/gsm/data/local/GsmDatabase.kt) y [`MainActivity.kt`](app/src/main/java/com/example/gsm/MainActivity.kt)
-* **Cifrado Militar AES-256 en Reposo:** La base de datos SQLite de Room se encuentra completamente cifrada en el disco del dispositivo mediante la librería nativa `SQLCipher` (`System.loadLibrary("sqlcipher")`).
-* **Protección ante Extracción de Datos:** Si alguien intenta volcar el archivo `.db` desde un teléfono rooteado o emulador, la base de datos es ilegible sin la clave de cifrado generada por la app.
-
----
-
-## 🧠 9. Los ViewModels explicados línea por línea
-
-Los ViewModels almacenan el estado en variables observables de Compose (`mutableStateOf`). Al cambiar su valor, la pantalla se redibuja sola:
-
-### 1. `AuthViewModel.kt` (Sesión y Usuarios)
-* `usuarioActual`: Usuario que tiene la sesión abierta (o `null` si está en el login).
-* `iniciarSesion(correo, password)`: Busca la cuenta en SQLite y verifica la contraseña.
-* `recuperarPassword(correo, nuevaPassword)`: Actualiza la clave del usuario en la base de datos.
-* `actualizarPerfil(nombre, telefono, empresa)`: Guarda los nuevos datos de contacto en SQLite.
-* `iniciarSesionDemo(rol)`: Acceso rápido de 1 clic para evaluaciones y pruebas.
-
-### 2. `SolicitudViewModel.kt` (Bandeja y Búsquedas)
-* `listaSolicitudes`: Listado reactivo de tickets que se muestran en la bandeja.
-* `textoBusqueda`: Filtro por texto en tiempo real.
-* `estadoFiltro`: Filtro por estado (`TODOS`, `NUEVA`, `EN_PROCESO`, etc.).
-* `soloAtrasadas`: Filtro booleano para mostrar únicamente tickets que superaron su SLA.
-* `buscarPorQr(codigo, alEncontrar, alFallar)`: Busca el ticket en SQLite a partir del string leído por CameraX; si no existe, ejecuta `alFallar` para disparar el diálogo animado.
-* `crearSolicitud(...)`: Inserta una nueva solicitud (o borrador) vinculando evidencias persistidas.
-
-### 3. `DetalleSolicitudViewModel.kt` (Detalle del Ticket y Chat)
-* `solicitud`: Ticket cargado en pantalla con sus datos en vivo.
-* `historial`: Lista de eventos de auditoría y mensajes del chat.
-* `evidencias`: Archivos adjuntos al ticket.
-* `tecnicosDisponibles`: Lista de técnicos para asignación por el Administrador.
-* `clasificarYPriorizar(...)`, `asignarTecnico(...)`, `registrarAvance(...)`, `confirmarCierre(...)`: Métodos con validación de permisos RBAC.
-
-### 4. `AdminDashboardViewModel.kt` (Métricas Operativas)
-* `totalRecibidas`, `totalEnProceso`, `totalAtrasadas`, `totalPorTecnico`: Métricas calculadas en tiempo real a través de `Flow` de Room.
-
----
-
-## 🧪 10. Datos de prueba (Cuentas y tickets precargados)
-
-Al instalar la app por primera vez, `GsmDatabase` inicializa automáticamente datos de prueba realistas:
+Al iniciar con base vacía (`usuarioDao.obtenerUsuarioPorId(1) == null`), `GsmDatabase.sembrarDatosFicticiosSiEstaVacia` inserta en `Dispatchers.IO`:
 
 ### 🔑 Cuentas precargadas (Contraseña de todas: `1234`)
 
-| Rol | Correo | Nombre de Prueba | Empresa ficticia |
-| :--- | :--- | :--- | :--- |
-| 👤 **Cliente** | `cliente@pyme.cl` | Camila Rojas | Logística Express SpA |
-| 👔 **Administrador** | `admin@gsm.cl` | Roberto Méndez | GSM Soporte Central |
-| 🔧 **Técnico** | `tecnico1@gsm.cl` | Diego Soto | Área de Infraestructura |
-| 🔧 **Técnico** | `tecnico2@gsm.cl` | Valentina Pino | Área de Desarrollo Web |
+| ID | Rol (`RolUsuario`) | Correo | Nombre precargado | Empresa |
+| :---: | :--- | :--- | :--- | :--- |
+| `1` | 👤 `CLIENTE` | `cliente@pyme.cl` | Camila Rojas (Cliente Demo) | Pyme Soluciones Alfa Ltda. |
+| `2` | 👔 `ADMINISTRADOR` | `admin@gsm.cl` | Roberto Méndez (Coordinador Admin) | GSM Servicios Digitales |
+| `3` | 🔧 `TECNICO` | `tecnico1@gsm.cl` | Diego Soto (Técnico Soporte) | GSM Área Infraestructura |
+| `4` | 🔧 `TECNICO` | `tecnico2@gsm.cl` | Valentina Pino (Técnico Web) | GSM Área Desarrollo Web |
+| `5` | 🔧 `TECNICO` | `carlos@gsm.cl` | Carlos Ramos (Técnico Redes) | GSM Área Infraestructura |
+| `99` | 👔 `ADMINISTRADOR` | `adminweb@gsm.cl` | Administrador GSM (Web) | GSM Servicios Digitales |
 
-### 📋 Solicitudes de prueba
+### 📋 Solicitudes precargadas (`SOL-2026-1001` a `1004`)
 
-| Código | Título | Estado Inicial | Objetivo de Prueba |
-| :--- | :--- | :--- | :--- |
-| `SOL-2026-1001` | Error 500 al subir catálogo | 🔵 NUEVA | Probar clasificación y asignación por Admin |
-| `SOL-2026-1002` | Caída del correo corporativo | 🔴 EN PROCESO | Demostrar alerta de ticket atrasado (SLA vencido) |
-| `SOL-2026-1003` | Banner de campaña de invierno | 🟡 PENDIENTE INFO | Demostrar respuesta del cliente en el chat |
-| `SOL-2026-1004` | Subdominio para pruebas QA | 🟢 RESUELTA | Probar confirmación de cierre o reapertura |
+| Código | Título | Estado inicial | Prioridad | Caso que demuestra |
+| :--- | :--- | :--- | :--- | :--- |
+| `SOL-2026-1001` | Error 500 al subir catálogo en sitio web | `RECIBIDA` | `ALTA` | Clasificación y asignación inicial + evidencia adjunta |
+| `SOL-2026-1002` | Caída de servicio de correo corporativo | `EN_PROCESO` | `URGENTE` | Alerta de ticket atrasado (`fechaLimite` vencida hace 5h) |
+| `SOL-2026-1003` | Actualización de banner campaña marketing | `PENDIENTE_INFORMACION` | `MEDIA` | Solicitud de antecedentes y respuesta del cliente |
+| `SOL-2026-1004` | Creación de subdominio para entorno de pruebas | `RESUELTA` | `BAJA` | Confirmación de conformidad (`CERRADA`) o reapertura |
 
 ---
 
-## 🛡️ 11. Seguridad y buenas prácticas aplicadas (OWASP + KISS)
+## 🛡️ 11. Seguridad en Profundidad (SQLCipher, AES-256-GCM y Secretos)
 
-| Principio de Seguridad | Cómo lo implementa GSM | Ubicación en el Código |
+| Capa / Control | Mecanismo implementado | Ubicación en código |
 | :--- | :--- | :--- |
-| **Control de Acceso Roto (OWASP M1)** | Cada método valida el rol con `require(usuario.rol == ...)` antes de tocar la base de datos | `GsmRepository.kt` |
-| **Aislamiento de Clientes** | Un cliente solo puede consultar solicitudes donde `solicitud.clienteId == cliente.id` | `SolicitudDao.kt` |
-| **Privacidad de Notas Internas** | Si el rol es `CLIENTE`, SQLite excluye registros con `esComentarioInterno = 1` | `HistorialDao.kt` |
-| **Permisos de Archivos Seguros** | Uso de `FileProvider` sin exponer rutas físicas absolutas del teléfono | `AndroidManifest.xml` |
-| **Almacenamiento Confiable** | Archivos copiados a `filesDir` privado sin depender de permisos temporales revocables | `FileUtil.kt` |
-| **Validación de Entradas** | Sanitización y comprobación de cadenas no vacías en títulos y comentarios | `UsuarioRepository.kt` |
+| **BD SQLite Cifrada (En reposo)** | `SupportOpenHelperFactory` (SQLCipher) con passphrase aleatoria de **256 bits (32 bytes)** generada por `SecureRandom` y guardada en `gsm_secure_vault`. Auto-elimina bases previas con cabecera en claro `"SQLite format 3"`. | `SecurityKeyManager.kt`, `GsmDatabase.kt` |
+| **Cifrado Zero-Knowledge en Nube** | **AES-256-GCM** (`AES/GCM/NoPadding`), IV aleatorio de **96 bits** (12 bytes) por mensaje y tag de **128 bits**. Formato wire `ENC:v1:<Base64(IV \|\| Ciphertext \|\| Tag)>` aplicado a `password`, `descripcion`, `resolucion`, `motivoCancelacion`, `motivoReapertura` y mensajes de chat. | `GsmCryptoManager.kt`, `FirebaseSolicitudRepository.kt`, `UsuarioRepository.kt` |
+| **Privacidad en Push FCM** | Si `remoteMessage` contiene cuerpo cifrado `ENC:`, `GsmFirebaseMessagingService` reemplaza la alerta visible por un texto genérico seguro antes de mostrarla en pantalla bloqueada. | `GsmFirebaseMessagingService.kt` |
+| **RBAC en Dominio (OWASP A01)** | Aserciones `require(...)` por rol antes de ejecutar cualquier escritura o transición de estado. | `GsmRepository.kt` |
+| **Privacidad de Notas Internas** | Filtrado SQL `WHERE esComentarioInterno = 0` para vistas de `CLIENTE` tanto local como remoto. | `HistorialDao.kt`, `functions/index.js` |
+| **Secretos fuera de Git** | `app/build.gradle.kts` lee `local.properties` / variables de entorno hacia `BuildConfig` (`FLOW_*`, `APPWRITE_*`, `KEYSTORE_*`). | `app/build.gradle.kts`, `.gitignore` |
 
 ---
 
-## 💻 12. Cómo ejecutar el proyecto (Paso a Paso)
+## 💻 12. Ejecución, Compilación Rápida (`--offline`) y Variables
 
-### Requisitos Previos
-* **Android Studio:** Ladybug (2024.2) o superior.
-* **Java Development Kit (JDK):** JDK 17 o JDK 21 (incluido en Android Studio en `jbr/`).
-* **Dispositivo / Emulador:** Android 8.0 (API 26) hasta Android 16/17 (API 37).
+### Requisitos previos
+- **Android Studio:** Ladybug (2024.2) o superior (incluye JBR en `jbr/`).
+- **Android SDK:** `compileSdk 37`, `minSdk 26`.
+- **Configuración local:** `local.properties` (con `sdk.dir`, `APPWRITE_*`, `FLOW_*`, `KEYSTORE_*`) y `app/google-services.json`.
 
-### Pasos de Instalación
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/Liz-Elizabeth/GSM.git
-   cd GSM
-   ```
-2. **Configurar variables locales y Firebase:**
-   - Copia `local.properties.example` como `local.properties` y completa `sdk.dir`, credenciales de Appwrite, Flow Sandbox y tu alias/clave del `.jks` (`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
-   - Verifica que `app/google-services.json` esté presente para Firebase Firestore y FCM.
-3. **Abrir en Android Studio:** Selecciona la carpeta `GSM` y presiona **Sync Project with Gradle Files**.
-4. **Ejecutar pruebas y compilar:**
-   ```powershell
-   # Pruebas unitarias (ViewModel + Repositorios)
-   .\gradlew.bat testDebugUnitTest --no-daemon
+### Comandos verificados de compilación y pruebas
 
-   # Pruebas de interfaz Compose en dispositivo/emulador conectado
-   .\gradlew.bat connectedDebugAndroidTest --no-daemon
+```powershell
+# Compilar APK Debug y correr los 24 tests unitarios (verificado en verde)
+.\gradlew.bat assembleDebug testDebugUnitTest
 
-   # Generar APK firmado con keystore/gsm-release.jks
-   .\gradlew.bat assembleRelease --no-daemon
-   ```
-5. **Ejecutar en dispositivo:** Presiona **▶️ Run** en Android Studio o instala `app/release/app-release.apk`.
+# Compilación y tests sin internet reutilizando Configuration Cache (11s-15s con caché tibia)
+.\gradlew.bat assembleDebug testDebugUnitTest --offline
 
----
+# Pruebas de interfaz Compose (requiere emulador o dispositivo conectado)
+.\gradlew.bat connectedDebugAndroidTest --no-daemon
 
-## 🛠️ 13. Guía para desarrolladores (Cómo agregar nuevas funciones)
-
-Si eres un desarrollador nuevo en el equipo, sigue esta receta de 5 pasos para agregar una nueva funcionalidad:
-
-```text
-1. DATA (Entity & DAO)      → Modifica la tabla en data/local/entity/ y la consulta en data/local/dao/
-2. MAPPER                   → Actualiza el traductor en data/mapper/
-3. REPOSITORY               → Agrega la función de negocio en data/repository/ validando el rol con require()
-4. VIEWMODEL                → Conecta la función en ui/viewmodel/ actualizando el estado reactivo
-5. PANTALLA (Compose)       → Diseña el botón o campo en ui/view/screens/ usando componentes existentes
+# Generar APK Release firmado (requiere claves en local.properties)
+.\gradlew.bat assembleRelease --no-daemon
 ```
 
+> **Tip operativo si haces downgrade de versión Room:** si instalas una versión anterior de BD sobre un emulador que tenía `version = 5` o `6`, ejecuta `adb shell pm clear com.example.gsm` para evitar `IllegalStateException` en SQLCipher/Room.
+
 ---
 
-## 💾 14. Modelo de Datos Entidad-Relación
+## 🛠️ 13. Guía Senior para Desarrolladores (Agregar un Campo de Extremo a Extremo)
+
+Cualquier campo nuevo en GSM (por ejemplo `referencia` en tickets, implementado en el commit `40b0ae0`) debe cruzar las **8 capas** de forma consistente:
+
+1. **Modelo de dominio + Entidad Room:** agrega el campo nullable (`= null`) en `Solicitud.kt`/`SolicitudEntity.kt` (o `Usuario.kt`/`UsuarioEntity.kt`).
+2. **Versión Room + Migración:** incrementa `version` en `GsmDatabase.kt`, define `MIGRATION_X_Y` con `ALTER TABLE ... ADD COLUMN ... TEXT` y regístrala en `.addMigrations(...)`.
+3. **Mapper bidireccional:** mapea el campo en `toDomain()` y `toEntity()` dentro de `SolicitudMapper.kt` / `UsuarioMapper.kt`.
+4. **DAO + FakeDAO (si hay `@Query UPDATE`):** agrega columna/parámetro en `SolicitudDao.actualizarInformacion` y replícalo en `FakeSolicitudDao.kt`.
+5. **Repositorios + Firestore:** pásalo en `SolicitudLocalRepository` → `GsmRepository` (con `require(...)` si es obligatorio) → `FirebaseSolicitudRepository` (escritura en `hashMapOf` y lectura defensiva `data["campo"] as? String` para no fallar con documentos antiguos).
+6. **ViewModels:** expón o propaga el parámetro en `SolicitudViewModel` / `DetalleSolicitudViewModel` (o `AuthViewModel`).
+7. **UI Jetpack Compose:** agrega estado `remember`, validación visual `isError` en formulario (`CrearSolicitudScreen`), tarjeta/edición en `TarjetaInfoTicket` y badge/subtítulo en `TarjetaSolicitudItem`.
+8. **Prueba unitaria:** agrega un `@Test` en `SolicitudRepositoryTest` / `AuthViewModelTest` verificando creación y edición con Fakes.
+
+---
+
+## 💾 14. Modelo Entidad-Relación y Migraciones Room (`version = 5`)
+
+### Migraciones activas en `GsmDatabase.kt`
+
+| Migración | Cambio aplicado en SQLite |
+| :--- | :--- |
+| `MIGRATION_1_2` | `ALTER TABLE usuarios ADD COLUMN debeCambiarPassword INTEGER NOT NULL DEFAULT 0` |
+| `MIGRATION_2_3` | Agrega `plan` (`'PRO'`), `ticketsDisponibles` (`25`) y `estadoSuscripcion` (`'ACTIVA'`) en `usuarios` |
+| `MIGRATION_3_4` | `ALTER TABLE solicitudes ADD COLUMN calificacionCliente INTEGER` |
+| `MIGRATION_4_5` | `ALTER TABLE solicitudes ADD COLUMN referencia TEXT` *(versión actual `5` en `main`)* |
+
+### Diagrama Entidad-Relación actualizado
 
 ```mermaid
 erDiagram
-    USUARIOS ||--o{ SOLICITUDES : "es cliente de"
-    USUARIOS ||--o{ SOLICITUDES : "es técnico de"
-    SOLICITUDES ||--o{ HISTORIAL : "tiene"
-    USUARIOS ||--o{ HISTORIAL : "registra"
-    SOLICITUDES ||--o{ EVIDENCIAS : "tiene"
+    USUARIOS ||--o{ SOLICITUDES : "crea (RESTRICT)"
+    USUARIOS ||--o{ SOLICITUDES : "atiende (SET_NULL)"
+    SOLICITUDES ||--o{ HISTORIAL : "registra (CASCADE)"
+    USUARIOS ||--o{ HISTORIAL : "emite"
+    SOLICITUDES ||--o{ EVIDENCIAS : "adjunta (CASCADE)"
     USUARIOS ||--o{ EVIDENCIAS : "sube"
-    SOLICITUDES ||--o{ NOTIFICACIONES : "genera"
+    SOLICITUDES ||--o{ NOTIFICACIONES : "origina"
     USUARIOS ||--o{ NOTIFICACIONES : "recibe"
 
     USUARIOS {
@@ -558,7 +369,12 @@ erDiagram
         string rol
         string empresa
         string telefono
+        string medioContacto
+        string plan
+        int ticketsDisponibles
+        string estadoSuscripcion
         boolean activo
+        boolean debeCambiarPassword
     }
 
     SOLICITUDES {
@@ -571,10 +387,14 @@ erDiagram
         int tecnicoId FK
         string estado
         string prioridad
+        string servicioRelacionado
+        string activoRelacionado
+        string referencia
         string resolucion
+        int calificacionCliente
+        boolean conformidadCliente
         boolean esBorrador
         long fechaLimite
-        long fechaCreacion
     }
 
     HISTORIAL {
@@ -585,7 +405,9 @@ erDiagram
         string estadoNuevo
         string accion
         string comentario
+        string perfilUsuario
         boolean esComentarioInterno
+        string evidenciaAdjunta
         long fechaCambio
     }
 
@@ -607,142 +429,106 @@ erDiagram
         int solicitudId FK
         string titulo
         string mensaje
+        string tipoEvento
         boolean leida
+        long fechaCreacion
     }
 ```
 
 ---
 
-## 📲 15. Integración con WhatsApp y FileProvider
+## 📲 15. Integración WhatsApp, QR ZXing y `FileProvider`
 
-La aplicación genera mensajes preformateados listos para ser compartidos a través de un `Intent` nativo de Android (`ACTION_SEND`):
-
-```text
-🎫 *PASE DIGITAL GSM*
-📌 Ticket: SOL-2026-1001
-📝 Título: Error 500 al subir catálogo
-🏷️ Categoría: INCIDENTE
-⚡ Prioridad: ALTA
-📊 Estado: ASIGNADA
-🔗 Seguimiento: https://gsm-web-delta.vercel.app/tickets/SOL-2026-1001
-```
-
-Junto con el texto, adjunta automáticamente la imagen PNG del código QR generado en el almacenamiento en caché mediante el `FileProvider` con la bandera `FLAG_GRANT_READ_URI_PERMISSION`.
+- **Compartir Pase QR (`QrCodeUtil.compartirQrConTexto`):** genera un PNG de `512x512` en `cacheDir/images/qr_<codigo>.png`, resuelve su URI segura con `FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", archivo)` y lanza `Intent.ACTION_SEND` (`image/png`) con `FLAG_GRANT_READ_URI_PERMISSION`, incluyendo fallback automático a `text/plain` si fallara el acceso a caché.
+- **Compartir Resumen desde Ficha (`TarjetaInfoTicket.kt`):** arma un resumen estructurado con `#codigoSeguimiento`, `titulo`, `referencia` (si existe), `estado`, `prioridad` y `resolucion`/`descripcion` listo para WhatsApp o correo.
 
 ---
 
-## 🌐 16. Endpoints, API Externa (Retrofit) y Servicios en la Nube
+## 🌐 16. API REST (Retrofit + HMAC-SHA256) y Servicios Cloud (Firestore, Appwrite, FCM v2)
 
-### API Externa (Retrofit - Pasarela Flow Chile)
-Implementada en [`FlowApiService.kt`](app/src/main/java/com/example/gsm/data/remote/flow/FlowApiService.kt) y consumida desde [`FlowPaymentRepository.kt`](app/src/main/java/com/example/gsm/data/repository/FlowPaymentRepository.kt) con firma HMAC-SHA256 ([`FlowSigner.kt`](app/src/main/java/com/example/gsm/data/remote/flow/FlowSigner.kt)):
+### 16.1 Catálogo de servicios y API REST Flow Chile (`FlowApiService.kt` + `FlowSigner.kt`)
 
-| Método | Endpoint | Base URL | Propósito |
+Los servicios técnicos del negocio se modelan localmente en el enum `CategoriaSolicitud` (10 categorías) junto a los 3 niveles SLA de `PlanSoporte` (`PLUS` `$29.900` 5/sem `<24h`, `PRO` `$79.900` 25/sem `<4h`, `MAX` `$199.900` ilimitados `<15m`, con **20% de descuento** en facturación anual). La capa HTTP sobre **Retrofit 2 + Gson + OkHttp** (`timeout 20s`, logging `BODY` solo en `DEBUG`) consume la **API REST de Flow Chile**:
+
+| Método | Endpoint | Base URL (`BuildConfig.FLOW_ENVIRONMENT`) | Contrato y DTO (`FlowModels.kt`) |
 | :--- | :--- | :--- | :--- |
-| `POST` | `payment/create` | `https://sandbox.flow.cl/api/` | Crea la orden de pago del plan SLA (`PLUS`, `PRO`, `MAX`) y retorna URL + `token`. |
-| `GET` | `payment/getStatus` | `https://sandbox.flow.cl/api/` | Consulta el estado del pago por `apiKey`, `token` y firma `s`. |
-| `GET / POST` | `/planes/simulador`, `/api/flow/confirm`, `/api/flow/confirmacion` | `https://gsm-web-delta.vercel.app` | Webhooks de confirmación y simulador sandbox web para pruebas sin tarjeta real. |
+| `POST` | `payment/create` | `sandbox.flow.cl/api/` o `www.flow.cl/api/` | `@FormUrlEncoded` `@FieldMap`: `apiKey`, `commerceOrder`, `subject`, `currency="CLP"`, `amount`, `email`, `urlConfirmation`, `urlReturn`, `s`. Retorna `FlowCreateResponse(url, token, flowOrder)`. |
+| `GET` | `payment/getStatus` | `sandbox.flow.cl/api/` o `www.flow.cl/api/` | `@Query`: `apiKey`, `token`, `s`. Retorna `FlowStatusResponse(status: 1 Pendiente / 2 Pagada / 3 Rechazada / 4 Anulada, paymentData)`. |
+| `Web / Fallback` | `/planes/simulador`, `/api/flow/confirm*` | `https://gsm-web-delta.vercel.app` | Simulador sandbox y webhooks cuando `apiKey/secretKey` están en modo `MOCK` o falla conectividad sandbox. |
 
-### Persistencia Remota, Storage y Push (Firebase + Appwrite)
-| Servicio | Recurso / Colección | Archivo Principal | Uso |
-| :--- | :--- | :--- | :--- |
-| **Cloud Firestore** | `solicitudes/{codigoSeguimiento}` | `FirebaseSolicitudRepository.kt` | Sincronización bidireccional en tiempo real de tickets, prioridades y estados. |
-| **Cloud Firestore** | `solicitudes/{codigo}/historial/{id}` | `FirebaseSolicitudRepository.kt` | Chat en vivo e historial de auditoría (contenido cifrado con AES-256-GCM `ENC:v1:`). |
-| **Cloud Firestore** | `usuarios/{correo}` | `UsuarioRepository.kt` | Respaldo multi-dispositivo de perfiles y equipos de empresa. |
-| **Appwrite Storage** | Bucket de evidencias | `AppwriteStorageRepository.kt` | Almacenamiento en nube de fotografías y documentos adjuntos. |
-| **Cloud Functions v2 + FCM** | `notificarAsignacionTicket`, `notificarNuevoMensajeChat` | `functions/index.js` | Envío de notificaciones push nativas al asignar técnico o recibir mensajes. |
+**Canonicalización y firma (`FlowSigner.firmarParametros`):**
+1. Inserta el mapa de parámetros en un `TreeMap` para ordenamiento lexicográfico estricto de claves.
+2. Serializa como `clave1=valor1&clave2=valor2...`.
+3. Calcula `Mac.getInstance("HmacSHA256")` usando `FLOW_SECRET_KEY` y convierte los bytes a hexadecimal minúscula (`%02x`), agregando el resultado en el parámetro `s`.
 
----
+### 16.2 Firebase Firestore, Cloud Functions v2, FCM y Appwrite Storage
 
-## 🧪 17. Pruebas Unitarias y de Interfaz (Testing)
-
-| Tipo | Suite | Archivo | Qué valida |
-| :--- | :--- | :--- | :--- |
-| **Unitaria (ViewModel)** | `AuthViewModelTest` (6 tests) | [`AuthViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AuthViewModelTest.kt) | Login válido/inválido, validación de registro, cambio obligatorio de clave y cierre de sesión con `FakeUsuarioDao`. |
-| **Unitaria (Repository)** | `UsuarioRepositoryTest` | [`UsuarioRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/UsuarioRepositoryTest.kt) | Autenticación, reglas RBAC, activación/suspensión y alta de cuentas con `FakeUsuarioDao`. |
-| **Unitaria (Repository)** | `SolicitudRepositoryTest` | [`SolicitudRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/SolicitudRepositoryTest.kt) | Cálculo de SLA, cambios de estado y validaciones CRUD con `FakeSolicitudDao`. |
-| **Unitaria (Repository)** | `FlowPaymentRepositoryTest` | [`FlowPaymentRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/FlowPaymentRepositoryTest.kt) | Generación de firma HMAC-SHA256 y órdenes de pago usando `FakeFlowApiService`. |
-| **Instrumentada UI (Compose)** | `LoginFormUiTest`, `CambiarPasswordFormUiTest` | [`LoginFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/LoginFormUiTest.kt) | Llenado de formularios, cambio de pestaña y habilitación de botones en Compose (`Espresso 3.7.0`). |
+| Servicio | Recurso / Archivo | Comportamiento técnico verificado |
+| :--- | :--- | :--- |
+| **Cloud Firestore** | `solicitudes/{codigoSeguimiento}` (`FirebaseSolicitudRepository.kt`) | Listener `callbackFlow` `.orderBy("fechaActualizacion", DESC).limit(100)`, mapeo defensivo `as? String` / `extraerEpoch`, consulta histórica `sincronizarArchivoRemoto(500)` y agregación `AggregateSource`. |
+| **Cloud Firestore** | `solicitudes/{codigo}/historial/{id}` | Chat en vivo sincronizado; `comentario` cifrado con `ENC:v1:` y deduplicado en Room por `registrarSiNoExiste`. |
+| **Cloud Firestore** | `usuarios/{correo}` (`UsuarioRepository.kt`) | Respaldo multi-dispositivo; si un usuario creado en otro dispositivo hace login, `autenticar()` lo descarga a Room. |
+| **Appwrite Storage** | Bucket `evidencias` (`AppwriteStorageRepository.kt`) | Sube `InputFile.fromPath(...)` con `ID.unique()`; retorna URL `/storage/buckets/{bucket}/files/{id}/view` y reintenta offline desde `GsmSyncCoordinator`. |
+| **Cloud Functions v2** | `functions/index.js` | `notificarAsignacionTicket` (`onDocumentUpdated` cuando cambia `tecnicoId`) y `notificarNuevoMensajeChat` (`onDocumentCreated` cuando `!esComentarioInterno`) envían Push FCM a `tecnicoFcmToken` / `clienteFcmToken`. |
+| **FCM Client** | `GsmFirebaseMessagingService.kt` | Procesa Push en primer/segundo plano, oculta `ENC:`, resuelve `solicitudId` por `codigoSeguimiento` y persiste en `NotificacionDao`. |
 
 ---
 
-## 📦 18. APK Firmado, Llave `.jks` y Planificación (Trello)
+## 🧪 17. Estrategia de Pruebas Automatizadas (24 Unit + 2 Compose UI)
 
-* **Llave de firma `.jks`:** [`keystore/gsm-release.jks`](keystore/gsm-release.jks)
-* **Configuración Gradle:** bloque `signingConfigs` y `buildTypes.release` (`optimization.enable = false`) en [`app/build.gradle.kts`](app/build.gradle.kts) leyendo propiedades desde `local.properties`.
-* **APK Firmado generado:** [`app/release/app-release.apk`](app/release/app-release.apk)
-* **Tablero Trello (Planificación distribuida):** `<!-- TODO: Pegar aquí el enlace público al tablero Trello del equipo -->`
-
-### Capturas de APK Firmado, Llave `.jks` y Trello
-> *Espacio reservado para adjuntar las capturas finales generadas tras ejecutar `.\gradlew.bat assembleRelease --no-daemon`:*
-> - `docs/evidencias/apk_firmado.png` *(pendiente de capturar y subir)*
-> - `docs/evidencias/keystore_jks.png` *(pendiente de capturar y subir)*
-> - `docs/evidencias/trello_tablero.png` *(pendiente de capturar y subir)*
+| Tipo | Suite | Cantidad | Dobles / Cobertura exacta verificada |
+| :--- | :--- | :---: | :--- |
+| **Unitaria (API / Crypto)** | [`FlowPaymentRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/FlowPaymentRepositoryTest.kt) | **5** | Ordenamiento `TreeMap` + firma HMAC-SHA256, cálculo anual 20% dto., orden Flow, consulta `status = 2` y activación de plan (`FakeFlowApiService` + `FakeUsuarioDao`). |
+| **Unitaria (Solicitudes)** | [`SolicitudRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/SolicitudRepositoryTest.kt) | **5** | Creación + cálculo SLA, patrón `SOL-YYYY-XXXX`, asignación (`ASIGNADA`), resolución (`RESUELTA`) y CRUD de `referencia` (`FakeSolicitudDao`). |
+| **Unitaria (Usuarios)** | [`UsuarioRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/UsuarioRepositoryTest.kt) | **8** | Autenticación, bloqueo por cuenta inactiva, cambio obligatorio de clave, alta Admin, activación/suspensión y perfil (`FakeUsuarioDao`). |
+| **Unitaria (ViewModel)** | [`AuthViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AuthViewModelTest.kt) | **6** | Login, errores de validación, registro de cliente, cierre de sesión y limpieza de equipo (`FakeUsuarioDao` + `testDispatcher`). |
+| **Instrumentada UI** | [`LoginFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/LoginFormUiTest.kt), [`CambiarPasswordFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/CambiarPasswordFormUiTest.kt) | **2** | Renderizado Compose, scroll, entrada de texto en formularios y estado de botones (`createComposeRule()`). |
 
 ---
 
-## ✅ 19. Checklist Maestro de Criterios del Caso
+## 📦 18. APK Firmado y Configuración Release
 
-| Criterio Evaluado | Detalle del Requerimiento | Estado |
-| :--- | :--- | :---: |
-| **01 – 06** | Creación de ticket con código único (`SOL-YYYY-XXXX`), fecha, cliente y estado `NUEVA` | 🟢 100% |
-| **07 – 08** | Mensaje para WhatsApp con código, enlace de seguimiento y QR | 🟢 100% |
-| **09 – 11** | Consulta de estado, última actualización e historial de auditoría completo | 🟢 100% |
-| **12 – 16** | Clasificación, cálculo automático de SLA, asignación y reasignación de técnicos | 🟢 100% |
-| **17 – 21** | Bandeja del técnico asignado, registro de avances y notas internas | 🟢 100% |
-| **22 – 27** | Estado pendiente de información, detección de atrasos y filtros reactivos | 🟢 100% |
-| **28 – 30** | Bandeja de notificaciones y panel de métricas operativas del Administrador | 🟢 100% |
-| **31 – 34** | Registro de solución, confirmación de conformidad, reapertura y cierre | 🟢 100% |
-| **35 – 40** | Almacenamiento local SQLite (Room), control RBAC estricto y datos ficticios | 🟢 100% |
-| **Nativo 1** | Lector QR en vivo con CameraX y Google ML Kit con animación de no encontrado | 🟢 100% |
-| **Nativo 2** | Billetera de Pases Digitales QR con estética Apple Wallet y compartir WhatsApp | 🟢 100% |
-| **Nativo 3** | Adjuntar evidencia real desde el dispositivo con Scoped Storage permanente | 🟢 100% |
-| **Nativo 4** | Visor in-app de evidencias (fotos, logs, documentos) y apertura con FileProvider | 🟢 100% |
-| **Nativo 5** | Restablecimiento de contraseña y edición de perfil de usuario en SQLite | 🟢 100% |
-| **Nativo 6** | Pantalla independiente de gestión y creación de usuarios por el Administrador | 🟢 100% |
-| **Nativo 7** | Íconos vectoriales oficiales de Google (`material-icons-extended`) | 🟢 100% |
-| **Nativo 8** | Notificaciones Push Nativas en Primer y Segundo Plano con Firebase Cloud Messaging (FCM) | 🟢 100% |
-| **Nativo 9** | Canales de Notificación de Sistema (Tickets y Chat) y Permiso POST_NOTIFICATIONS (API 33+) | 🟢 100% |
-| **Nativo 10** | Pasarela de Pago Flow Chile (Custom Tabs + Simulador Vercel) y Planes de Soporte SLA | 🟢 100% |
-| **Nativo 11** | Autoregistro de Clientes Nuevos y Onboarding de Suscripciones Diferenciadas | 🟢 100% |
-| **Nativo 12** | Cifrado Militar en Reposo de Base de Datos SQLite con SQLCipher (256-bit AES) | 🟢 100% |
+- **Keystore:** [`keystore/gsm-release.jks`](keystore/gsm-release.jks)
+- **Configuración en [`app/build.gradle.kts`](app/build.gradle.kts):** `signingConfigs.release` lee `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD` desde `local.properties`; `buildTypes.release` mantiene `optimization { enable = false }` para garantizar compatibilidad con las librerías JNI de SQLCipher, Firestore y Gson.
+- **Artefacto generado tras `assembleRelease`:** `app/release/app-release.apk`.
 
 ---
 
-## ❓ 20. Preguntas Frecuentes (FAQ)
+## ❓ 19. Preguntas Técnicas de Defensa (FAQ Arquitectura)
 
 <details>
-<summary><b>1. ¿Por qué las evidencias no se borran al cerrar la app?</b></summary>
+<summary><b>1. ¿Por qué usan Room + SQLCipher si ya tienen Cloud Firestore?</b></summary>
 
-Porque no usamos URIs temporales del selector de archivos. En `FileUtil.kt`, en cuanto el usuario selecciona un archivo, el sistema copia inmediatamente sus bytes al almacenamiento privado interno de la aplicación (`context.filesDir/evidencias/`). Esta carpeta pertenece a la app y nunca caduca.
+Porque GSM es **Offline-First**: SQLite cifrado con SQLCipher (clave de 256 bits en `SecurityKeyManager`) garantiza operación completa sin red ni latencia de consulta, mientras `GsmSyncCoordinator` reconcilia bidireccionalmente con Firestore y Appwrite cuando hay conectividad.
 </details>
 
 <details>
-<summary><b>2. ¿Cómo funciona el escáner de códigos QR si estoy en un emulador de PC sin cámara?</b></summary>
+<summary><b>2. ¿Cómo evitan auto-notificaciones y mensajes duplicados al sincronizar con Firestore?</b></summary>
 
-En `QrScannerModal.kt` implementamos botones de prueba rápida de 1 clic (`1001`, `1002` y `No Existe ❌`). Al pulsar cualquiera de ellos, se simula la captura del rótulo QR instantáneamente, permitiendo demostrar tanto la apertura del ticket como el diálogo animado de error.
+`GsmSyncCoordinator` guarda el timestamp de cada escritura local en `timestampsPropios` (`ConcurrentHashMap<String, Long>`) para ignorar el eco propio dentro de una ventana de 5 segundos, silencia alertas durante `cargaInicial` y deduplica el chat mediante `historialRepo.registrarSiNoExiste(...)`.
 </details>
 
 <details>
-<summary><b>3. ¿Por qué el técnico y el administrador no pueden crear tickets?</b></summary>
+<summary><b>3. ¿Cómo se asegura la autenticidad de las peticiones a la API de Flow Chile?</b></summary>
 
-Por diseño de la matriz de roles (RBAC). El ticket de soporte representa la necesidad de un cliente que contrató un servicio. Si un técnico o administrador pudiera crearse tickets a sí mismo como cliente, se rompería la integridad de los tiempos de respuesta (SLA) y las métricas operativas.
+`FlowSigner` ordena lexicográficamente las claves con `TreeMap`, concatena `clave=valor&...`, firma con `HmacSHA256` usando `FLOW_SECRET_KEY` (inyectada desde `local.properties` a `BuildConfig`) y adjunta el digest hexadecimal en el parámetro `s`.
 </details>
 
 <details>
-<summary><b>4. ¿Por qué las notas internas están ocultas para el cliente?</b></summary>
+<summary><b>4. ¿Cómo evitan que las evidencias desaparezcan o generen ANR por consumo de memoria?</b></summary>
 
-Porque están diseñadas para comentarios técnicos y diagnósticos privados del equipo (ej: *"El cliente no tiene actualizado su plugin de WordPress"* o *"Revisar credenciales de base de datos"*). La base de datos Room (`HistorialDao`) las filtra a nivel de consulta SQL (`WHERE esComentarioInterno = 0`) para que nunca viajen a la pantalla del cliente.
+`FileUtil.obtenerDatosDeUri` copia los bytes desde `content://` a `context.filesDir/evidencias/` (almacenamiento privado permanente) y comprime imágenes a `1600px` JPEG 82%; además `cargarBitmapAsync` decodifica en `Dispatchers.IO` usando un `LruCache` de 16 MB, y si no hay red `GsmSyncCoordinator` sube el archivo a Appwrite Storage en cuanto regresa Firestore.
 </details>
 
 <details>
-<summary><b>5. ¿Por qué se utilizó 'material-icons-extended'?</b></summary>
+<summary><b>5. ¿Cómo se protegen las notas internas y permisos entre empresas/roles?</b></summary>
 
-Para garantizar una estética nativa y sobria alineada con las guías de diseño de Android (Material 3). En `app/build.gradle.kts`, la variante `release` firma el APK con `keystore/gsm-release.jks` y mantiene `optimization { enable = false }` para asegurar compatibilidad completa en tiempo de ejecución con las librerías nativas de SQLCipher, Firestore y Gson.
+`GsmRepository` valida el `RolUsuario` mediante aserciones `require(...)` en cada transición de negocio; `SolicitudViewModel` acota las consultas a `idsEmpresa` o `tecnicoId`; y `HistorialDao` / `functions/index.js` filtran las notas con `esComentarioInterno = 1` para que nunca lleguen ni se notifiquen al cliente.
 </details>
 
 ---
 
-## 👩‍💻👨‍💻 21. Autores
+## 👩‍💻👨‍💻 20. Autores
 
 <div align="center">
 
@@ -757,6 +543,6 @@ Para garantizar una estética nativa y sobria alineada con las guías de diseño
 
 ---
 
-*Desarrollado con dedicación en Kotlin y Jetpack Compose bajo el principio KISS.*
+*Desarrollado en Kotlin y Jetpack Compose bajo arquitectura MVVM Offline-First y principio KISS.*
 
 </div>
