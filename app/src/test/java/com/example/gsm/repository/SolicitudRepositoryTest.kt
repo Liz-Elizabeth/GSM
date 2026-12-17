@@ -118,4 +118,33 @@ class SolicitudRepositoryTest {
         assertEquals(detalleSolucion, ticketResuelto?.resolucion)
         assertEquals(ahora, ticketResuelto?.fechaResolucion)
     }
+
+    @Test
+    fun insertarYActualizarInformacion_persisteCampoReferencia() = runBlocking {
+        val nueva = com.example.gsm.data.model.Solicitud(
+            codigoSeguimiento = "SOL-2026-9999",
+            titulo = "Falla impresora",
+            descripcion = "No imprime boletas",
+            categoria = CategoriaSolicitud.INCIDENTE_TECNICO,
+            clienteId = 1,
+            referencia = "Ref Inicial"
+        )
+        val idGenerado = solicitudRepository.insertar(nueva).toInt()
+        val guardada = solicitudRepository.obtenerPorId(idGenerado)
+        assertNotNull(guardada)
+        assertEquals("Ref Inicial", guardada?.referencia)
+
+        solicitudRepository.actualizarInformacion(
+            id = idGenerado,
+            nuevoTitulo = "Falla impresora",
+            nuevaDescripcion = "No imprime boletas",
+            categoria = CategoriaSolicitud.INCIDENTE_TECNICO,
+            servicioRelacionado = null,
+            activoRelacionado = null,
+            referencia = "Ref Actualizada",
+            ahora = System.currentTimeMillis()
+        )
+        val editada = solicitudRepository.obtenerPorId(idGenerado)
+        assertEquals("Ref Actualizada", editada?.referencia)
+    }
 }

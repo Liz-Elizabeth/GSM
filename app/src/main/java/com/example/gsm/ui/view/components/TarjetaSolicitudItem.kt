@@ -170,6 +170,17 @@ fun TarjetaSolicitudItem(
                 overflow = TextOverflow.Ellipsis
             )
 
+            if (!solicitud.referencia.isNullOrBlank()) {
+                Text(
+                    text = "Ref: ${solicitud.referencia}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TeamworkBlue,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
             // 3. PIE DE TARJETA: Categoría + Prioridad + Chevron iOS (›)
             Row(
                 modifier = Modifier.fillMaxWidth(),

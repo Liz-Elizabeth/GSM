@@ -31,7 +31,7 @@ interface SolicitudDao {
     @Query("SELECT * FROM solicitudes WHERE UPPER(TRIM(codigoSeguimiento)) = UPPER(TRIM(:codigo)) LIMIT 1")
     suspend fun obtenerPorCodigoSeguimiento(codigo: String): SolicitudEntity?
 
-    @Query("UPDATE solicitudes SET titulo = :titulo, descripcion = :descripcion, categoria = :categoria, servicioRelacionado = :servicio, activoRelacionado = :activo, fechaActualizacion = :ts WHERE id = :solicitudId")
+    @Query("UPDATE solicitudes SET titulo = :titulo, descripcion = :descripcion, categoria = :categoria, servicioRelacionado = :servicio, activoRelacionado = :activo,referencia=:referencia, fechaActualizacion = :ts WHERE id = :solicitudId")
     suspend fun actualizarInformacion(
         solicitudId: Int,
         titulo: String,
@@ -39,6 +39,7 @@ interface SolicitudDao {
         categoria: String,
         servicio: String?,
         activo: String?,
+        referencia: String? = null,
         ts: Long = System.currentTimeMillis()
     )
 

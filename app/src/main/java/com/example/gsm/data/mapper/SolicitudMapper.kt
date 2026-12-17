@@ -30,7 +30,8 @@ fun SolicitudEntity.toDomain() = Solicitud(
     fechaCreacion = fechaCreacion,
     fechaActualizacion = fechaActualizacion,
     fechaResolucion = fechaResolucion,
-    fechaCierre = fechaCierre
+    fechaCierre = fechaCierre,
+    referencia = referencia
 )
 
 fun Solicitud.toEntity(esBorrador: Boolean = false) = SolicitudEntity(
@@ -55,7 +56,8 @@ fun Solicitud.toEntity(esBorrador: Boolean = false) = SolicitudEntity(
     fechaCreacion = fechaCreacion,
     fechaActualizacion = fechaActualizacion,
     fechaResolucion = fechaResolucion,
-    fechaCierre = fechaCierre
+    fechaCierre = fechaCierre,
+    referencia = referencia
 )
 
 

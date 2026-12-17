@@ -263,7 +263,7 @@ fun DetalleSolicitudScreen(
             // A. TARJETA DE INFORMACIÓN, EDICIÓN Y COMPARTIR DEL TICKET
             TarjetaInfoTicket(
                 sol = sol,
-                onActualizarInformacion = { nuevoTitulo, nuevaDesc, nuevaCat, nuevoServ, nuevoAct ->
+                onActualizarInformacion = { nuevoTitulo, nuevaDesc, nuevaCat, nuevoServ, nuevoAct, nuevaRef ->
                     detalleVm.actualizarInformacion(
                         solicitudId = sol.id,
                         nuevoTitulo = nuevoTitulo,
@@ -271,7 +271,8 @@ fun DetalleSolicitudScreen(
                         usuario = usuario,
                         nuevaCategoria = nuevaCat,
                         nuevoServicio = nuevoServ,
-                        nuevoActivo = nuevoAct
+                        nuevoActivo = nuevoAct,
+                        nuevaReferencia = nuevaRef
                     )
                 }
             )

@@ -80,6 +80,7 @@ fun CrearSolicitudScreen(
     var intentoEnvio by remember { mutableStateOf(false) }
     var errorShakeTrigger by remember { mutableIntStateOf(0) }
     var mostrarExitoCreacion by remember { mutableStateOf(false) }
+    var referencia by remember { mutableStateOf("") }
 
     LaunchedEffect(mostrarExitoCreacion) {
         if (mostrarExitoCreacion) {
@@ -166,7 +167,7 @@ fun CrearSolicitudScreen(
         }
     }
 
-    val camposValidos = titulo.isNotBlank() && descripcion.isNotBlank()
+    val camposValidos = titulo.isNotBlank() && descripcion.isNotBlank() && referencia.isNotBlank()
 
     fun procesarEnvio() {
         val primera = archivosSeleccionados.firstOrNull()
@@ -177,6 +178,7 @@ fun CrearSolicitudScreen(
             cliente = cliente,
             servicio = servicio.ifBlank { null },
             activo = activo.ifBlank { null },
+            referencia = referencia.ifBlank { null },
             nombreEvidencia = primera?.nombre,
             tipoEvidencia = primera?.tipoMime,
             tamanoEvidencia = primera?.tamanoBytes,
@@ -286,6 +288,26 @@ fun CrearSolicitudScreen(
                         },
                         minLines = 4,
                         maxLines = 8,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = campoTextoColores(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    OutlinedTextField(
+                        value = referencia,
+                        onValueChange = { referencia = it },
+                        label = { Text("Referencia") },
+                        placeholder = { Text("Ej: Orden de compra, área o referencia") },
+                        leadingIcon = {
+                            Icon(Icons.Filled.AddCircleOutline, contentDescription = null, tint = Color(0xFF8E8E93), modifier = Modifier.size(20.dp))
+                        },
+                        isError = intentoEnvio && referencia.isBlank(),
+                        supportingText = {
+                            if (intentoEnvio && referencia.isBlank()) {
+                                Text("La referencia es obligatoria", color = MaterialTheme.colorScheme.error)
+                            }
+                        },
+                        singleLine = true,
                         shape = RoundedCornerShape(12.dp),
                         colors = campoTextoColores(),
                         modifier = Modifier.fillMaxWidth()

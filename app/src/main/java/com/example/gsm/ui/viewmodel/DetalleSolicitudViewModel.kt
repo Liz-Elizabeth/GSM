@@ -121,7 +121,8 @@ class DetalleSolicitudViewModel(
         usuario: Usuario,
         nuevaCategoria: CategoriaSolicitud? = null,
         nuevoServicio: String? = null,
-        nuevoActivo: String? = null
+        nuevoActivo: String? = null,
+        nuevaReferencia: String? = null
     ) {
         viewModelScope.launch {
             val res = repo.actualizarInformacionSolicitud(
@@ -131,7 +132,8 @@ class DetalleSolicitudViewModel(
                 usuario = usuario,
                 nuevaCategoria = nuevaCategoria,
                 nuevoServicio = nuevoServicio,
-                nuevoActivo = nuevoActivo
+                nuevoActivo = nuevoActivo,
+                nuevaReferencia = nuevaReferencia
             )
             if (res.isSuccess) {
                 mensaje = "Solicitud actualizada correctamente."

@@ -21,7 +21,8 @@ data class Solicitud(
     val fechaCreacion: Long = System.currentTimeMillis(),
     val fechaActualizacion: Long = System.currentTimeMillis(),
     val fechaResolucion: Long? = null,
-    val fechaCierre: Long? = null
+    val fechaCierre: Long? = null,
+    val referencia: String? = null
 
 )
 

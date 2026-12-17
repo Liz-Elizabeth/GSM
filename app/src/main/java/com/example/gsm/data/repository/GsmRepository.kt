@@ -138,7 +138,9 @@ class GsmRepository(
         usuario: Usuario,
         nuevaCategoria: CategoriaSolicitud? = null,
         nuevoServicio: String? = null,
-        nuevoActivo: String? = null
+        nuevoActivo: String? = null,
+        nuevaReferencia: String? = null
+
     ): Result<Unit> = runCatching {
         require(nuevoTitulo.isNotBlank()) { "El título no puede estar vacío" }
         require(nuevaDescripcion.isNotBlank()) { "La descripción no puede estar vacía" }
@@ -151,6 +153,7 @@ class GsmRepository(
             categoria = nuevaCategoria ?: actual.categoria,
             servicioRelacionado = nuevoServicio?.trim()?.ifBlank { null },
             activoRelacionado = nuevoActivo?.trim()?.ifBlank { null },
+            referencia = nuevaReferencia?.trim()?.ifBlank { null },
             ahora = ahora
         )
         historialRepo.registrarEvento(
@@ -178,6 +181,7 @@ class GsmRepository(
         cliente: Usuario,
         servicioRelacionado: String? = null,
         activoRelacionado: String? = null,
+        referencia: String? = null,
         nombreArchivoEvidencia: String? = null,
         tipoArchivoEvidencia: String? = null,
         tamanoArchivoEvidencia: Long? = null,
@@ -189,6 +193,10 @@ class GsmRepository(
             require(titulo.isNotBlank() && descripcion.isNotBlank()) {
                 "El título y la descripción son obligatorios."
             }
+            require(!referencia.isNullOrBlank()) {
+                "La referencia es obligatoria."
+            }
+
 
             if (!esBorrador && cliente.rol == RolUsuario.CLIENTE) {
                 val disponibles = usuarioDao?.obtenerUsuarioPorId(cliente.id)?.ticketsDisponibles ?: cliente.ticketsDisponibles
@@ -221,6 +229,7 @@ class GsmRepository(
                 prioridad = prioridad,
                 servicioRelacionado = servicioRelacionado?.trim(),
                 activoRelacionado = activoRelacionado?.trim(),
+                referencia = referencia?.trim()?.ifBlank(){null},
                 fechaLimite = fechaLimite,
                 fechaCreacion = ahora,
                 fechaActualizacion = ahora

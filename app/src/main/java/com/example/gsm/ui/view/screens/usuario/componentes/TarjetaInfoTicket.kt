@@ -31,6 +31,7 @@ import com.example.gsm.ui.view.components.shakeOnError
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.material.icons.filled.Add
 
 /**
  * Tarjeta de información, metadatos, edición inline y compartir de una solicitud.
@@ -44,7 +45,8 @@ fun TarjetaInfoTicket(
         descripcion: String,
         categoria: CategoriaSolicitud,
         servicio: String?,
-        activo: String?
+        activo: String?,
+            referencia: String?
     ) -> Unit
 ) {
     val context = LocalContext.current
@@ -54,6 +56,7 @@ fun TarjetaInfoTicket(
     var categoriaEditada by remember(sol.categoria) { mutableStateOf(sol.categoria) }
     var servicioEditado by remember(sol.servicioRelacionado) { mutableStateOf(sol.servicioRelacionado ?: "") }
     var activoEditado by remember(sol.activoRelacionado) { mutableStateOf(sol.activoRelacionado ?: "") }
+    var referenciaEditada by remember(sol.referencia) { mutableStateOf(sol.referencia ?: "") }
     var intentoGuardar by remember { mutableStateOf(false) }
     var errorShakeTrigger by remember { mutableIntStateOf(0) }
 
@@ -78,6 +81,9 @@ fun TarjetaInfoTicket(
                     val resumen = buildString {
                         appendLine("Ticket #${sol.codigoSeguimiento}")
                         appendLine("Título: ${sol.titulo}")
+                        if (!sol.referencia.isNullOrBlank()) {
+                            appendLine("Referencia: ${sol.referencia}")
+                        }
                         appendLine("Estado: ${formatearEstado(sol.estado)} | Prioridad: ${formatearPrioridad(sol.prioridad)}")
                         if (!sol.resolucion.isNullOrBlank()) {
                             appendLine("Resolución: ${sol.resolucion}")
@@ -255,6 +261,18 @@ fun TarjetaInfoTicket(
                         modifier = Modifier.fillMaxWidth()
                     )
 
+                    OutlinedTextField(
+                        value = referenciaEditada,
+                        onValueChange = { referenciaEditada = it },
+                        label = { Text("Referencia") },
+                        leadingIcon = {
+                            Icon(Icons.Filled.Add, contentDescription = null, tint = Color(0xFF8E8E93), modifier = Modifier.size(18.dp))
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -277,7 +295,8 @@ fun TarjetaInfoTicket(
                                         descripcionEditada,
                                         categoriaEditada,
                                         servicioEditado.ifBlank { null },
-                                        activoEditado.ifBlank { null }
+                                        activoEditado.ifBlank { null },
+                                        referenciaEditada.ifBlank { null }
                                     )
                                     modoEdicion = false
                                 } else {
@@ -394,6 +413,26 @@ fun TarjetaInfoTicket(
                                         Text(sol.activoRelacionado, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+
+                if (!sol.referencia.isNullOrBlank()) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = AppleBackground,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(Icons.Filled.Add, contentDescription = null, tint = TeamworkBlue, modifier = Modifier.size(16.dp))
+                            Column {
+                                Text("Referencia", style = MaterialTheme.typography.labelSmall, color = Color(0xFF8E8E93))
+                                Text(sol.referencia, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             }
                         }
                     }

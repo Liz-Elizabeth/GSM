@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
         EvidenciaEntity::class,
         NotificacionEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class GsmDatabase : RoomDatabase() {
@@ -74,6 +74,12 @@ abstract class GsmDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE solicitudes ADD COLUMN referencia TEXT")
+            }
+        }
+
         fun getInstance(context: Context): GsmDatabase {
             try {
                 System.loadLibrary("sqlcipher")
@@ -106,7 +112,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     "gsm_database.db"
                 )
                     .openHelperFactory(supportFactory)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,MIGRATION_4_5)
                     .build()
                 INSTANCE = instance
 

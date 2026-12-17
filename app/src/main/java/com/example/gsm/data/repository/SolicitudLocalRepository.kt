@@ -87,6 +87,7 @@ class SolicitudLocalRepository(
         categoria: CategoriaSolicitud,
         servicioRelacionado: String?,
         activoRelacionado: String?,
+        referencia: String? =null,
         ahora: Long
     ) {
         solicitudDao.actualizarInformacion(
@@ -96,6 +97,7 @@ class SolicitudLocalRepository(
             categoria = categoria.name,
             servicio = servicioRelacionado,
             activo = activoRelacionado,
+            referencia = referencia,
             ts = ahora
         )
     }

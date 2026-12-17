@@ -53,6 +53,7 @@ class FakeSolicitudDao : SolicitudDao {
         categoria: String,
         servicio: String?,
         activo: String?,
+        referencia: String?,
         ts: Long
     ) {
         val index = solicitudes.indexOfFirst { it.id == solicitudId }
@@ -63,6 +64,7 @@ class FakeSolicitudDao : SolicitudDao {
                 categoria = categoria,
                 servicioRelacionado = servicio,
                 activoRelacionado = activo,
+                referencia = referencia,
                 fechaActualizacion = ts
             )
             notificarCambio()
