@@ -4,6 +4,7 @@ import com.example.gsm.data.local.dao.HistorialDao
 import com.example.gsm.data.local.entity.HistorialEntity
 import com.example.gsm.data.mapper.toDomain
 import com.example.gsm.data.model.Historial
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -94,10 +95,10 @@ class HistorialRepository(
      * Aplica deduplicación en memoria para garantizar que mensajes duplicados no se rendericen.
      */
     fun obtenerHistorial(solicitudId: Int, rolUsuario: RolUsuario): Flow<List<Historial>> {
-        val flow = if (rolUsuario == RolUsuario.CLIENTE) {
-            historialDao.obtenerHistorialVisibleCliente(solicitudId)
-        } else {
+        val flow = if (PoliticaRol.para(rolUsuario).puedeVerNotasInternas()) {
             historialDao.obtenerHistorialCompleto(solicitudId)
+        } else {
+            historialDao.obtenerHistorialVisibleCliente(solicitudId)
         }
         return flow.map { lista ->
             lista

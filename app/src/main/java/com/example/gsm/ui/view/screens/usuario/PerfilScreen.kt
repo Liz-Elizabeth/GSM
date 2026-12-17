@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.ui.view.screens.usuario.componentes.AppleBackground
@@ -67,11 +68,8 @@ fun PerfilScreen(
             .joinToString("") { it.first().uppercase() }
             .ifBlank { "U" }
     }
-    val etiquetaRol = when (usuario.rol) {
-        RolUsuario.CLIENTE -> "Cliente"
-        RolUsuario.TECNICO -> "Técnico"
-        RolUsuario.ADMINISTRADOR -> "Administrador"
-    }
+    val politicaRol = remember(usuario.rol) { PoliticaRol.para(usuario.rol) }
+    val etiquetaRol = politicaRol.etiqueta
     // Evita que un colaborador edite su empresa desde perfil y pierda acceso a tickets compartidos
     val empresaBloqueada = usuario.rol == RolUsuario.CLIENTE && !usuario.empresa.isNullOrBlank()
 
@@ -220,10 +218,12 @@ fun PerfilScreen(
                 }
             }
 
-            // 4. SECCIÓN ADMINISTRACIÓN (Solo Administrador)
-            if (usuario.rol == RolUsuario.ADMINISTRADOR) {
+            // 4. SECCIÓN ADMINISTRACIÓN / AUDITORÍA (Administrador y Supervisor)
+            if (politicaRol.puedeVerMetricas()) {
                 Spacer(modifier = Modifier.height(18.dp))
-                Box(modifier = Modifier.fillMaxWidth()) { SeccionTitulo("Administración") }
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    SeccionTitulo(if (politicaRol.puedeGestionarUsuarios()) "Administración" else "Supervisión y Auditoría")
+                }
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = Color.White,
@@ -238,15 +238,17 @@ fun PerfilScreen(
                             subtitulo = "CSAT, tiempos de respuesta y técnicos",
                             onClick = alIrADashboard
                         )
-                        HorizontalDivider(color = AppleBackground, modifier = Modifier.padding(horizontal = 16.dp))
-                        FilaMenuPerfil(
-                            icono = Icons.Filled.ManageAccounts,
-                            colorIcono = TeamworkBlue,
-                            fondoIcono = TeamworkBlue.copy(alpha = 0.12f),
-                            titulo = "Administrar Usuarios y Roles",
-                            subtitulo = "Cuentas, reseteo de claves y altas",
-                            onClick = alIrAGestionUsuarios
-                        )
+                        if (politicaRol.puedeGestionarUsuarios()) {
+                            HorizontalDivider(color = AppleBackground, modifier = Modifier.padding(horizontal = 16.dp))
+                            FilaMenuPerfil(
+                                icono = Icons.Filled.ManageAccounts,
+                                colorIcono = TeamworkBlue,
+                                fondoIcono = TeamworkBlue.copy(alpha = 0.12f),
+                                titulo = "Administrar Usuarios y Roles",
+                                subtitulo = "Cuentas, reseteo de claves y altas",
+                                onClick = alIrAGestionUsuarios
+                            )
+                        }
                     }
                 }
             }

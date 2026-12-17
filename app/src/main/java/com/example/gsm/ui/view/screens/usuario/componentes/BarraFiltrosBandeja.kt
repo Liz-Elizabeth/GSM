@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.gsm.data.model.EstadoSolicitud
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.PrioridadSolicitud
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Usuario
@@ -324,8 +325,8 @@ fun BarraFiltrosBandeja(
                             }
                         }
 
-                        // 3. Asignación dinámica (Solo Admin)
-                        if (usuario.rol == RolUsuario.ADMINISTRADOR && (tecnicos.isNotEmpty() || clientes.isNotEmpty())) {
+                        // 3. Asignación dinámica (Admin y Supervisor)
+                        if (PoliticaRol.para(usuario.rol).puedeVerTodosLosTickets() && (tecnicos.isNotEmpty() || clientes.isNotEmpty())) {
                             Box {
                                 val asignacionActiva = solicitudVm.tecnicoFiltroId != null || solicitudVm.clienteFiltroId != null
                                 val nombreFiltro = usuariosFiltro.firstOrNull {

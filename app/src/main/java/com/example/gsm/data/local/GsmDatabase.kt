@@ -131,8 +131,23 @@ abstract class GsmDatabase : RoomDatabase() {
          */
         suspend fun sembrarDatosFicticiosSiEstaVacia(db: GsmDatabase) {
             val usuarioDao = db.usuarioDao()
-            // Si ya existe el usuario 1, no volvemos a insertar nada
-            if (usuarioDao.obtenerUsuarioPorId(1) != null) return
+            val supervisorDemo = UsuarioEntity(
+                id = 6,
+                nombre = "Sofía Herrera (Supervisor SLA)",
+                correo = "supervisor@gsm.cl",
+                password = "1234",
+                rol = "SUPERVISOR",
+                empresa = "GSM Auditoría y Calidad",
+                telefono = "+56900006666",
+                medioContacto = "WhatsApp"
+            )
+            // Si ya existe el usuario 1, garantizamos igualmente el rol 4 (SUPERVISOR) sin recrear la BD
+            if (usuarioDao.obtenerUsuarioPorId(1) != null) {
+                if (usuarioDao.obtenerUsuarioPorId(6) == null) {
+                    usuarioDao.insertarUsuarios(listOf(supervisorDemo))
+                }
+                return
+            }
 
             val ahora = System.currentTimeMillis()
             val horaMs = 3600 * 1000L
@@ -190,6 +205,7 @@ abstract class GsmDatabase : RoomDatabase() {
                     telefono = "+56900005555",
                     medioContacto = "WhatsApp"
                 ),
+                supervisorDemo,
                 UsuarioEntity(
                     id = 99,
                     nombre = "Administrador GSM (Web)",

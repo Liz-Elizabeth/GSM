@@ -1,8 +1,8 @@
 package com.example.gsm.security
 
-import android.util.Base64
 import android.util.Log
 import java.nio.ByteBuffer
+import java.util.Base64
 import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.SecretKey
@@ -57,7 +57,7 @@ object GsmCryptoManager {
             byteBuffer.put(iv)
             byteBuffer.put(cipherText)
 
-            PREFIX + Base64.encodeToString(byteBuffer.array(), Base64.NO_WRAP)
+            PREFIX + Base64.getEncoder().encodeToString(byteBuffer.array())
         } catch (e: Exception) {
             Log.e(TAG, "Error cifrando texto: ${e.message}", e)
             plainText
@@ -74,7 +74,7 @@ object GsmCryptoManager {
 
         return try {
             val rawBase64 = cipherText.removePrefix(PREFIX)
-            val combined = Base64.decode(rawBase64, Base64.NO_WRAP)
+            val combined = Base64.getDecoder().decode(rawBase64)
 
             if (combined.size < IV_LENGTH) return cipherText
 

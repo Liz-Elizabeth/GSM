@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.gsm.data.model.EstadoSolicitud
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.ui.view.components.DatosEvidenciaVisualizar
@@ -368,8 +369,9 @@ fun ChatTicketScreen(
             }
         }
 
-        // 3. BARRA INFERIOR DE ESCRITURA
-        if (!estaCerrado) {
+        // 3. BARRA INFERIOR DE ESCRITURA (deshabilitada en modo solo lectura para Supervisor)
+        val esSoloLectura = PoliticaRol.para(usuario.rol).esSoloLectura()
+        if (!estaCerrado && !esSoloLectura) {
             BarraEntradaChat(
                 rolUsuario = usuario.rol,
                 textoMensaje = textoMensaje,
@@ -394,7 +396,11 @@ fun ChatTicketScreen(
                 ) {
                     Surface(shape = CircleShape, color = Color(0xFFF1F5F9)) {
                         Text(
-                            text = "🔒 Ticket finalizado. La conversación está cerrada.",
+                            text = if (esSoloLectura) {
+                                "👁️ Modo auditoría (solo lectura). El Supervisor puede revisar la trazabilidad."
+                            } else {
+                                "🔒 Ticket finalizado. La conversación está cerrada."
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFF64748B),
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)

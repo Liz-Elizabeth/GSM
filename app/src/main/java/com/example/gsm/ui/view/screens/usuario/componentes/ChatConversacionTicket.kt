@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gsm.data.model.Historial
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.ui.view.components.DatosEvidenciaVisualizar
 import com.example.gsm.ui.view.components.formatearFechaHora
@@ -226,11 +227,7 @@ fun BurbujaChatWhatsApp(
                 // Nombre del remitente en mensajes recibidos (estilo grupos de chat)
                 if (!esMiMensaje) {
                     val colorAutor = if (evento.perfilUsuario == RolUsuario.CLIENTE) ChatSenderClient else ChatSenderTech
-                    val rolTexto = when (evento.perfilUsuario) {
-                        RolUsuario.CLIENTE -> "Cliente"
-                        RolUsuario.TECNICO -> "Soporte Técnico"
-                        RolUsuario.ADMINISTRADOR -> "Admin GSM"
-                    }
+                    val rolTexto = PoliticaRol.para(evento.perfilUsuario).nombreCortoChat
                     Text(
                         text = rolTexto,
                         style = MaterialTheme.typography.labelSmall,

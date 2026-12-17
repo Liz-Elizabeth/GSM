@@ -113,7 +113,7 @@ Una pyme de servicios informáticos (desarrollo web, mantenimiento, hosting, cor
 ```text
 GSM/
 ├── keystore/gsm-release.jks                  # Keystore para firma Release
-├── functions/index.js                        # Cloud Functions v2 (notificarAsignacionTicket, notificarNuevoMensajeChat)
+├── functions/index.js                        # Cloud Functions v2 (triggers FCM + microservicio HTTP REST apiSolicitudes)
 ├── docs/designs/                             # Especificaciones de diseño (EGM / SDD)
 └── app/src/
     ├── main/java/com/example/gsm/
@@ -175,25 +175,25 @@ GSM/
 
 ## 👥 6. Control de Acceso (Matriz RBAC) y Guardas de Dominio
 
-La aplicación aplica **RBAC (Role-Based Access Control)** tanto en la UI como en las precondiciones `require(...)` de `GsmRepository.kt`:
+La aplicación aplica **RBAC (Role-Based Access Control)** con **4 roles** (`CLIENTE`, `ADMINISTRADOR`, `TECNICO`, `SUPERVISOR`) modelados mediante la jerarquía polimórfica [`PoliticaRol`](app/src/main/java/com/example/gsm/data/model/RolUsuario.kt) (herencia y polimorfismo POO en dominio) y las guardas `require(...)` de `GsmRepository.kt`:
 
-| Acción / Operación | 👤 Cliente | 👔 Admin | 🔧 Técnico | Regla verificada en `GsmRepository` / ViewModel |
-| :--- | :---: | :---: | :---: | :--- |
-| **Crear solicitud (`crearSolicitud`)** | ✅ Único | ❌ | ❌ | Exige `titulo`, `descripcion`, `!referencia.isNullOrBlank()` y cuota `ticketsDisponibles > 0` (descuenta por empresa). |
-| **Editar info (`actualizarInformacionSolicitud`)** | ✅ | ✅ | ✅ | Valida título y descripción; actualiza `referencia`, registra evento `EDICION` y sincroniza Firestore. |
-| **Ver solicitudes en Bandeja** | Empresa | Todas | Asignadas | `SolicitudViewModel` acota a `idsEmpresa` (`CLIENTE`), todas (`ADMINISTRADOR`) o `tecnicoId` (`TECNICO`). |
-| **Filtros avanzados (`BarraFiltrosBandeja`)** | Estado/Texto | Todos | Estado/Texto | Admin filtra por `clienteFiltroId`, `estadoFiltro`, `prioridadFiltro`, `tecnicoFiltroId`, `soloAtrasadas` y `ordenarPorSla`. |
-| **Clasificar y priorizar (`clasificarYPriorizar`)** | ❌ | ✅ Único | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; mueve a `EN_REVISION` y recalcula SLA. |
-| **Asignar / reasignar técnico (`asignarTecnico`)** | ❌ | ✅ Único | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; pasa a `ASIGNADA` (o revierte en `desasignarTecnico`). |
-| **Registrar avance (`registrarAvance`)** | ❌ | ✅ | ✅ | `TECNICO` o `ADMINISTRADOR`; pasa a `EN_PROCESO` y permite adjuntar evidencia. |
-| **Notas internas privadas** | ❌ | ✅ | ✅ | Guardadas con `esComentarioInterno = true`; excluidas en Room (`WHERE esComentarioInterno = 0`) para clientes. |
-| **Pedir info adicional (`solicitarInformacion`)** | ❌ | ✅ | ✅ | Pasa a `PENDIENTE_INFORMACION` con motivo obligatorio. |
-| **Responder info (`responderInformacion`)** | ✅ Único | ❌ | ❌ | `require(cliente.rol == RolUsuario.CLIENTE)`; devuelve a `EN_REVISION` o `EN_PROCESO`. |
-| **Proponer solución (`registrarResolucion`)** | ❌ | ✅ | ✅ | Exige texto de solución; marca `RESUELTA` y registra `fechaResolucion`. |
-| **Confirmar cierre (`confirmarCierre`)** | ✅ | ✅ | ❌ | `CLIENTE` o `ADMINISTRADOR`; registra conformidad, calificación (`1..5`) y estado `CERRADA`. |
-| **Pedir reapertura (`solicitarReapertura`)** | ✅ Único | ❌ | ❌ | Solo `CLIENTE` desde `RESUELTA` o `CERRADA`; retorna a `EN_REVISION`. |
-| **Cancelar (`cancelar` / `solicitarCancelacion`)** | Dueño | ✅ | ❌ | Exige motivo; pasa a `CANCELADA` y detiene métricas de atraso SLA. |
-| **Dashboard SLA y CRUD Usuarios** | ❌ | ✅ Único | ❌ | Acceso exclusivo `ADMINISTRADOR` (`AdminDashboardScreen`, `GestionUsuariosScreen`). |
+| Acción / Operación | 👤 Cliente | 👔 Admin | 🔧 Técnico | 🛡️ Supervisor | Regla verificada en `PoliticaRol` / `GsmRepository` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Crear solicitud (`crearSolicitud`)** | ✅ Único | ❌ | ❌ | ❌ | Exige `titulo`, `descripcion`, `!referencia.isNullOrBlank()` y cuota `ticketsDisponibles > 0` (descuenta por empresa). |
+| **Editar info (`actualizarInformacionSolicitud`)** | ✅ | ✅ | ✅ | ❌ | Valida título y descripción; actualiza `referencia`, registra evento `EDICION` y sincroniza Firestore. |
+| **Ver solicitudes en Bandeja** | Empresa | Todas | Asignadas | Todas (Lectura) | `SolicitudViewModel` delega en `PoliticaRol.para(rol).puedeVerSolicitud(...)`. |
+| **Filtros avanzados (`BarraFiltrosBandeja`)** | Estado/Texto | Todos | Estado/Texto | Todos (Lectura) | Admin y Supervisor filtran por `clienteFiltroId`, `estadoFiltro`, `prioridadFiltro`, `tecnicoFiltroId`, `soloAtrasadas` y `ordenarPorSla`. |
+| **Clasificar y priorizar (`clasificarYPriorizar`)** | ❌ | ✅ Único | ❌ | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; mueve a `EN_REVISION` y recalcula SLA. |
+| **Asignar / reasignar técnico (`asignarTecnico`)** | ❌ | ✅ Único | ❌ | ❌ | `require(admin.rol == RolUsuario.ADMINISTRADOR)`; pasa a `ASIGNADA` (o revierte en `desasignarTecnico`). |
+| **Registrar avance (`registrarAvance`)** | ❌ | ✅ | ✅ | ❌ | `TECNICO` o `ADMINISTRADOR`; pasa a `EN_PROCESO` y permite adjuntar evidencia. |
+| **Notas internas privadas** | ❌ | ✅ | ✅ | 👁️ Lectura | Guardadas con `esComentarioInterno = true`; excluidas en Room (`WHERE esComentarioInterno = 0`) para clientes; visibles en auditoría para Supervisor. |
+| **Pedir info adicional (`solicitarInformacion`)** | ❌ | ✅ | ✅ | ❌ | Pasa a `PENDIENTE_INFORMACION` con motivo obligatorio. |
+| **Responder info (`responderInformacion`)** | ✅ Único | ❌ | ❌ | ❌ | `require(cliente.rol == RolUsuario.CLIENTE)`; devuelve a `EN_REVISION` o `EN_PROCESO`. |
+| **Proponer solución (`registrarResolucion`)** | ❌ | ✅ | ✅ | ❌ | Exige texto de solución; marca `RESUELTA` y registra `fechaResolucion`. |
+| **Confirmar cierre (`confirmarCierre`)** | ✅ | ✅ | ❌ | ❌ | `CLIENTE` o `ADMINISTRADOR`; registra conformidad, calificación (`1..5`) y estado `CERRADA`. |
+| **Pedir reapertura (`solicitarReapertura`)** | ✅ Único | ❌ | ❌ | ❌ | Solo `CLIENTE` desde `RESUELTA` o `CERRADA`; retorna a `EN_REVISION`. |
+| **Cancelar (`cancelar` / `solicitarCancelacion`)** | Dueño | ✅ | ❌ | ❌ | Exige motivo; pasa a `CANCELADA` y detiene métricas de atraso SLA. |
+| **Dashboard SLA y CRUD Usuarios** | ❌ | ✅ Completo | ❌ | 👁️ Solo SLA | `AdminDashboardScreen` disponible para Admin y Supervisor (`puedeVerMetricas()`); CRUD usuarios exclusivo de `ADMINISTRADOR`. |
 
 ---
 
@@ -269,6 +269,7 @@ Al iniciar con base vacía (`usuarioDao.obtenerUsuarioPorId(1) == null`), `GsmDa
 | `3` | 🔧 `TECNICO` | `tecnico1@gsm.cl` | Diego Soto (Técnico Soporte) | GSM Área Infraestructura |
 | `4` | 🔧 `TECNICO` | `tecnico2@gsm.cl` | Valentina Pino (Técnico Web) | GSM Área Desarrollo Web |
 | `5` | 🔧 `TECNICO` | `carlos@gsm.cl` | Carlos Ramos (Técnico Redes) | GSM Área Infraestructura |
+| `6` | 🛡️ `SUPERVISOR` | `supervisor@gsm.cl` | Sofía Herrera (Supervisor SLA) | GSM Auditoría y Calidad |
 | `99` | 👔 `ADMINISTRADOR` | `adminweb@gsm.cl` | Administrador GSM (Web) | GSM Servicios Digitales |
 
 ### 📋 Solicitudes precargadas (`SOL-2026-1001` a `1004`)
@@ -469,19 +470,22 @@ Los servicios técnicos del negocio se modelan localmente en el enum `CategoriaS
 | **Cloud Firestore** | `solicitudes/{codigo}/historial/{id}` | Chat en vivo sincronizado; `comentario` cifrado con `ENC:v1:` y deduplicado en Room por `registrarSiNoExiste`. |
 | **Cloud Firestore** | `usuarios/{correo}` (`UsuarioRepository.kt`) | Respaldo multi-dispositivo; si un usuario creado en otro dispositivo hace login, `autenticar()` lo descarga a Room. |
 | **Appwrite Storage** | Bucket `evidencias` (`AppwriteStorageRepository.kt`) | Sube `InputFile.fromPath(...)` con `ID.unique()`; retorna URL `/storage/buckets/{bucket}/files/{id}/view` y reintenta offline desde `GsmSyncCoordinator`. |
-| **Cloud Functions v2** | `functions/index.js` | `notificarAsignacionTicket` (`onDocumentUpdated` cuando cambia `tecnicoId`) y `notificarNuevoMensajeChat` (`onDocumentCreated` cuando `!esComentarioInterno`) envían Push FCM a `tecnicoFcmToken` / `clienteFcmToken`. |
+| **Cloud Functions v2 (Triggers + REST)** | `functions/index.js` | `notificarAsignacionTicket` (`onDocumentUpdated`), `notificarNuevoMensajeChat` (`onDocumentCreated`) para Push FCM y el microservicio HTTP REST `apiSolicitudes` (`onRequest`: `GET` listado/filtro por `codigo` o `estado`, `POST` registro JSON validado en Firestore). |
 | **FCM Client** | `GsmFirebaseMessagingService.kt` | Procesa Push en primer/segundo plano, oculta `ENC:`, resuelve `solicitudId` por `codigoSeguimiento` y persiste en `NotificacionDao`. |
 
 ---
 
-## 🧪 17. Estrategia de Pruebas Automatizadas (24 Unit + 2 Compose UI)
+## 🧪 17. Estrategia de Pruebas Automatizadas (37 Unit + 2 Compose UI)
 
 | Tipo | Suite | Cantidad | Dobles / Cobertura exacta verificada |
 | :--- | :--- | :---: | :--- |
 | **Unitaria (API / Crypto)** | [`FlowPaymentRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/FlowPaymentRepositoryTest.kt) | **5** | Ordenamiento `TreeMap` + firma HMAC-SHA256, cálculo anual 20% dto., orden Flow, consulta `status = 2` y activación de plan (`FakeFlowApiService` + `FakeUsuarioDao`). |
+| **Unitaria (Seguridad AES)** | [`GsmCryptoManagerTest.kt`](app/src/test/java/com/example/gsm/security/GsmCryptoManagerTest.kt) | **3** | Roundtrip AES-256-GCM UTF-8, unicidad de IV por cifrado, compatibilidad legacy sin cifrar y fallback ante Base64 corrupto. |
+| **Unitaria (POO / RBAC)** | [`PoliticaRolTest.kt`](app/src/test/java/com/example/gsm/model/PoliticaRolTest.kt) | **2** | Polimorfismo en `PoliticaRol` para las 4 subclases (`CLIENTE`, `ADMINISTRADOR`, `TECNICO`, `SUPERVISOR`) y visibilidad de tickets. |
 | **Unitaria (Solicitudes)** | [`SolicitudRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/SolicitudRepositoryTest.kt) | **5** | Creación + cálculo SLA, patrón `SOL-YYYY-XXXX`, asignación (`ASIGNADA`), resolución (`RESUELTA`) y CRUD de `referencia` (`FakeSolicitudDao`). |
+| **Unitaria (Repositorio Principal)** | [`GsmRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/GsmRepositoryTest.kt) | **3** | Guardas RBAC (incluyendo bloqueo de escritura para `SUPERVISOR`), SLA (`6h` urgente), notas internas filtradas y flujo completo de 8 estados (`FakeSolicitudDao`, `FakeHistorialDao`, `FakeNotificacionDao`, `FakeUsuarioDao`). |
 | **Unitaria (Usuarios)** | [`UsuarioRepositoryTest.kt`](app/src/test/java/com/example/gsm/repository/UsuarioRepositoryTest.kt) | **8** | Autenticación, bloqueo por cuenta inactiva, cambio obligatorio de clave, alta Admin, activación/suspensión y perfil (`FakeUsuarioDao`). |
-| **Unitaria (ViewModel)** | [`AuthViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AuthViewModelTest.kt) | **6** | Login, errores de validación, registro de cliente, cierre de sesión y limpieza de equipo (`FakeUsuarioDao` + `testDispatcher`). |
+| **Unitaria (ViewModels)** | [`AuthViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AuthViewModelTest.kt), [`SolicitudViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/SolicitudViewModelTest.kt), [`DetalleSolicitudViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/DetalleSolicitudViewModelTest.kt), [`AdminDashboardViewModelTest.kt`](app/src/test/java/com/example/gsm/viewmodel/AdminDashboardViewModelTest.kt) | **11** | Auth (6), filtrado de bandeja por los 4 roles y QR (2), edición de `referencia` y ciclo de detalle (2), métricas SLA + creación de usuario `SUPERVISOR` (1). |
 | **Instrumentada UI** | [`LoginFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/LoginFormUiTest.kt), [`CambiarPasswordFormUiTest.kt`](app/src/androidTest/java/com/example/gsm/ui/CambiarPasswordFormUiTest.kt) | **2** | Renderizado Compose, scroll, entrada de texto en formularios y estado de botones (`createComposeRule()`). |
 
 ---
@@ -528,7 +532,9 @@ Porque GSM es **Offline-First**: SQLite cifrado con SQLCipher (clave de 256 bits
 
 ---
 
-## 👩‍💻👨‍💻 20. Autores
+## 👩‍💻👨‍💻 20. Gestión Ágil (Trello) y Autores
+
+- **Tablero Trello del Proyecto:** [GSM — Gestión de Solicitudes Móviles](https://trello.com/b/Jncpikwr/gsm)
 
 <div align="center">
 

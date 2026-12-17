@@ -10,6 +10,7 @@ import com.example.gsm.data.repository.GsmRepository
 import com.example.gsm.data.model.CategoriaSolicitud
 import com.example.gsm.data.model.EstadoSolicitud
 import com.example.gsm.data.model.PrioridadSolicitud
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.data.model.Solicitud
 import com.example.gsm.data.model.Usuario
@@ -134,13 +135,8 @@ class SolicitudViewModel(
         usuario: Usuario,
         idsEmpresa: List<Int> = emptyList()
     ): List<Solicitud> {
-        return lista.filter { sol ->
-            when (usuario.rol) {
-                RolUsuario.CLIENTE -> if (idsEmpresa.isNotEmpty()) sol.clienteId in idsEmpresa else sol.clienteId == usuario.id
-                RolUsuario.TECNICO -> sol.tecnicoId == usuario.id
-                RolUsuario.ADMINISTRADOR -> true
-            }
-        }
+        val politica = PoliticaRol.para(usuario.rol)
+        return lista.filter { sol -> politica.puedeVerSolicitud(sol, usuario, idsEmpresa) }
     }
 
     private fun aplicarBusquedaTexto(lista: List<Solicitud>): List<Solicitud> {

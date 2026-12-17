@@ -116,7 +116,12 @@ fun SheetCrearUsuario(
             )
 
             Text("Rol asignado (RBAC):", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 FilterChip(
                     selected = rolSeleccionado == RolUsuario.CLIENTE,
                     onClick = { rolSeleccionado = RolUsuario.CLIENTE },
@@ -131,6 +136,11 @@ fun SheetCrearUsuario(
                     selected = rolSeleccionado == RolUsuario.ADMINISTRADOR,
                     onClick = { rolSeleccionado = RolUsuario.ADMINISTRADOR },
                     label = { Text("Admin", style = MaterialTheme.typography.labelSmall) }
+                )
+                FilterChip(
+                    selected = rolSeleccionado == RolUsuario.SUPERVISOR,
+                    onClick = { rolSeleccionado = RolUsuario.SUPERVISOR },
+                    label = { Text("Supervisor", style = MaterialTheme.typography.labelSmall) }
                 )
             }
 
@@ -223,6 +233,7 @@ fun FilaUsuarioItem(
         RolUsuario.CLIENTE -> Pair(Color(0xFFE3F2FD), TeamworkBlue)
         RolUsuario.TECNICO -> Pair(OrangeBadgeBg, OrangeBadgeText)
         RolUsuario.ADMINISTRADOR -> Pair(PurpleBadgeBg, PurpleBadgeText)
+        RolUsuario.SUPERVISOR -> Pair(Color(0xFFCCFBF1), Color(0xFF0F766E))
     }
     val esUsuarioPropio = usuario.id == adminActual.id
     val iniciales = remember(usuario.nombre) {

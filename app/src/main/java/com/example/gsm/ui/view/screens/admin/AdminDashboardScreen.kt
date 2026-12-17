@@ -39,6 +39,7 @@ import java.util.Locale
 @Composable
 fun AdminDashboardScreen(
     dashboardVm: AdminDashboardViewModel,
+    puedeGestionarUsuarios: Boolean = true,
     alIrAGestionUsuarios: () -> Unit = {},
     alVerAtrasadas: () -> Unit = {},
     alFiltrarPrioridad: (PrioridadSolicitud) -> Unit = {},
@@ -133,23 +134,25 @@ fun AdminDashboardScreen(
                 onSeleccionarTecnico = alFiltrarTecnico
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            if (puedeGestionarUsuarios) {
+                Spacer(modifier = Modifier.height(16.dp))
 
-            // 6. Botón de Navegación a Gestión de Usuarios
-            Button(
-                onClick = alIrAGestionUsuarios,
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-            ) {
-                Icon(Icons.Filled.Group, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Administrar Usuarios y Roles (${dashboardVm.listaUsuarios.size})",
-                    fontWeight = FontWeight.SemiBold
-                )
+                // 6. Botón de Navegación a Gestión de Usuarios (Solo Administrador)
+                Button(
+                    onClick = alIrAGestionUsuarios,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = TeamworkBlue),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                ) {
+                    Icon(Icons.Filled.Group, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Administrar Usuarios y Roles (${dashboardVm.listaUsuarios.size})",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(20.dp))

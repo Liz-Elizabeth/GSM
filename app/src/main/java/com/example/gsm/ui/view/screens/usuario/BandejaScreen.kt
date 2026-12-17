@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gsm.data.model.RolUsuario
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.Usuario
 import com.example.gsm.ui.view.components.QrScannerModal
 import com.example.gsm.ui.view.components.QrNoEncontradoDialog
@@ -97,7 +97,7 @@ fun BandejaScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                if (usuario.rol == RolUsuario.ADMINISTRADOR) {
+                if (PoliticaRol.para(usuario.rol).puedeVerMetricas()) {
                     IconButton(
                         onClick = alIrADashboard,
                         modifier = Modifier.size(38.dp)

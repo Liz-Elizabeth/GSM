@@ -64,6 +64,7 @@ fun GestionUsuariosScreen(
     val totalClientes = dashboardVm.listaUsuarios.count { it.rol == RolUsuario.CLIENTE }
     val totalTecnicos = dashboardVm.listaUsuarios.count { it.rol == RolUsuario.TECNICO }
     val totalAdmins = dashboardVm.listaUsuarios.count { it.rol == RolUsuario.ADMINISTRADOR }
+    val totalSupervisores = dashboardVm.listaUsuarios.count { it.rol == RolUsuario.SUPERVISOR }
 
     val usuariosFiltrados = remember(dashboardVm.listaUsuarios, filtroRol, textoBusqueda) {
         val q = textoBusqueda.trim().lowercase()
@@ -122,6 +123,15 @@ fun GestionUsuariosScreen(
                 color = PurpleBadgeText,
                 seleccionado = filtroRol == RolUsuario.ADMINISTRADOR,
                 onClick = { filtroRol = if (filtroRol == RolUsuario.ADMINISTRADOR) null else RolUsuario.ADMINISTRADOR },
+                modifier = Modifier.weight(1f)
+            )
+            TarjetaConteoRol(
+                titulo = "Superv.",
+                conteo = totalSupervisores,
+                icono = Icons.Filled.VerifiedUser,
+                color = Color(0xFF0F766E),
+                seleccionado = filtroRol == RolUsuario.SUPERVISOR,
+                onClick = { filtroRol = if (filtroRol == RolUsuario.SUPERVISOR) null else RolUsuario.SUPERVISOR },
                 modifier = Modifier.weight(1f)
             )
         }

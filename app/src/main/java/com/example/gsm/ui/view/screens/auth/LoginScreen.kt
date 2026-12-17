@@ -402,6 +402,14 @@ fun LoginScreen(
                     ) {
                         Text(text = "🔧 Entrar como Técnico (Diego)", fontWeight = FontWeight.Medium, color = TextDark)
                     }
+                    HorizontalDivider(color = SlateBackground)
+                    TextButton(
+                        onClick = { authVm.iniciarSesionDemo(RolUsuario.SUPERVISOR) },
+                        shape = RoundedCornerShape(0.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(text = "🛡️ Entrar como Supervisor (Sofía - Auditoría)", fontWeight = FontWeight.Medium, color = TextDark)
+                    }
                 }
             }
         } else {

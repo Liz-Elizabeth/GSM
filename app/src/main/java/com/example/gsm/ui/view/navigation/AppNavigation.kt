@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gsm.R
 import com.example.gsm.ui.view.screens.usuario.componentes.TeamworkBlue
+import com.example.gsm.data.model.PoliticaRol
 import com.example.gsm.data.model.RolUsuario
 import com.example.gsm.ui.view.screens.admin.AdminDashboardScreen
 import com.example.gsm.ui.view.screens.admin.GestionUsuariosScreen
@@ -258,6 +259,7 @@ fun AppNavigation(
 
                     "dashboard" -> AdminDashboardScreen(
                         dashboardVm = dashboardVm,
+                        puedeGestionarUsuarios = PoliticaRol.para(usuarioActual.rol).puedeGestionarUsuarios(),
                         alIrAGestionUsuarios = { pantallaActual = "gestion_usuarios" },
                         alVerAtrasadas = {
                             solicitudVm.cambiarFiltroEstado(null, usuarioActual)
@@ -357,7 +359,7 @@ fun AppNavigation(
                     else -> BandejaScreen(
                         usuario = usuarioActual,
                         solicitudVm = solicitudVm,
-                        usuariosFiltro = if (usuarioActual.rol == RolUsuario.ADMINISTRADOR) dashboardVm.listaUsuarios else emptyList(),
+                        usuariosFiltro = if (PoliticaRol.para(usuarioActual.rol).puedeVerTodosLosTickets()) dashboardVm.listaUsuarios else emptyList(),
                         alIrACrear = {
                             solicitudVm.limpiarMensaje()
                             pantallaActual = "crear"
@@ -458,43 +460,45 @@ fun AppNavigation(
                             }
                         )
 
-                        NavigationBarItem(
-                            selected = pantallaActual == "crear",
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                solicitudVm.limpiarMensaje()
-                                pantallaActual = "crear"
-                            },
-                            colors = navItemColors.copy(selectedIndicatorColor = Color.Transparent),
-                            icon = {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = TeamworkBlue,
-                                    shadowElevation = 3.dp,
-                                    modifier = Modifier.size(36.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Add,
-                                            contentDescription = "Crear nuevo ticket",
-                                            tint = Color.White,
-                                            modifier = Modifier.size(22.dp)
-                                        )
+                        if (PoliticaRol.para(usuarioActual.rol).puedeCrearTicket()) {
+                            NavigationBarItem(
+                                selected = pantallaActual == "crear",
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    solicitudVm.limpiarMensaje()
+                                    pantallaActual = "crear"
+                                },
+                                colors = navItemColors.copy(selectedIndicatorColor = Color.Transparent),
+                                icon = {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = TeamworkBlue,
+                                        shadowElevation = 3.dp,
+                                        modifier = Modifier.size(36.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Filled.Add,
+                                                contentDescription = "Crear nuevo ticket",
+                                                tint = Color.White,
+                                                modifier = Modifier.size(22.dp)
+                                            )
+                                        }
                                     }
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.nav_nuevo),
+                                        fontWeight = FontWeight.Bold,
+                                        color = TeamworkBlue,
+                                        fontSize = 11.sp,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
-                            },
-                            label = {
-                                Text(
-                                    text = stringResource(R.string.nav_nuevo),
-                                    fontWeight = FontWeight.Bold,
-                                    color = TeamworkBlue,
-                                    fontSize = 11.sp,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        )
+                            )
+                        }
 
                         val esWalletSeleccionada = pantallaActual == "wallet" || (pantallaActual == "detalle" && origenDetalle == "wallet")
                         NavigationBarItem(

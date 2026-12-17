@@ -122,6 +122,7 @@ internal class GsmSyncCoordinator(
                         else -> when (msg.perfilUsuario) {
                             RolUsuario.ADMINISTRADOR -> 2
                             RolUsuario.TECNICO -> 3
+                            RolUsuario.SUPERVISOR -> 6
                             RolUsuario.CLIENTE -> 1
                         }
                     }

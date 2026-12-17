@@ -164,12 +164,11 @@ class AuthViewModel(
     }
 
     fun iniciarSesionDemo(rol: RolUsuario) {
-        if (rol == RolUsuario.CLIENTE) {
-            iniciarSesion("cliente@pyme.cl", "1234")
-        } else if (rol == RolUsuario.ADMINISTRADOR) {
-            iniciarSesion("admin@gsm.cl", "1234")
-        } else {
-            iniciarSesion("tecnico1@gsm.cl", "1234")
+        when (rol) {
+            RolUsuario.CLIENTE -> iniciarSesion("cliente@pyme.cl", "1234")
+            RolUsuario.ADMINISTRADOR -> iniciarSesion("admin@gsm.cl", "1234")
+            RolUsuario.TECNICO -> iniciarSesion("tecnico1@gsm.cl", "1234")
+            RolUsuario.SUPERVISOR -> iniciarSesion("supervisor@gsm.cl", "1234")
         }
     }
 
